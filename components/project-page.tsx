@@ -5,6 +5,8 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AboutCta } from "@/components/about-cta";
+import { DesktopOnly } from "@/components/desktop-only";
+import { ProjectMobile } from "@/components/mobile/project";
 import { ctaEnd } from "@/lib/cta";
 import { duskOnWhite } from "@/lib/dusk";
 import { u, unit } from "@/lib/lenis";
@@ -14,6 +16,17 @@ gsap.registerPlugin(ScrollTrigger);
 
 /** Figma "Projects" frames (1440 wide): dusk at the top, the project list on the left, the title, the work, then CTA and footer. */
 export function ProjectPage({ project }: { project: Project }) {
+  return (
+    <>
+      <DesktopOnly>
+        <ProjectDesktop project={project} />
+      </DesktopOnly>
+      <ProjectMobile project={project} />
+    </>
+  );
+}
+
+function ProjectDesktop({ project }: { project: Project }) {
   const root = useRef<HTMLElement>(null);
 
   // the list follows the page, then stops with its last name level with "Link to the video" and scrolls away with the page
