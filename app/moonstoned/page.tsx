@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { page, pageGraph, pageMetadata, serviceLd } from "@/lib/seo";
+import { DesktopOnly } from "@/components/desktop-only";
+import { MoonstonedMobile } from "@/components/mobile/moonstoned";
 import { AboutCta } from "@/components/about-cta";
 import { HashScroll } from "@/components/hash-scroll";
 import { FolderCarousel } from "@/components/folder-carousel";
@@ -18,6 +20,7 @@ export default function Page() {
     <main className="bg-white text-black">
       <JsonLd data={pageGraph(page("/moonstoned"), SERVICES.map(([name, text]) => serviceLd(name, text)))} />
       <HashScroll />
+      <DesktopOnly>
       <MoonstonedHeader />
       <section className="relative" style={{ height: u(371) }}>
         <p className="absolute" style={{ left: u(53.11), top: u(65.67), width: u(340.449), fontSize: u(24) }}>
@@ -32,6 +35,8 @@ export default function Page() {
       <div className="relative" style={{ height: u(ctaEnd(59)) }}>
         <AboutCta top={59} />
       </div>
+      </DesktopOnly>
+      <MoonstonedMobile />
     </main>
   );
 }

@@ -11,7 +11,7 @@ import { PROJECTS, type Project } from "@/lib/projects";
 const SLIDE = 1373.65;
 const mix = (a: number, b: number) => `calc(var(--u) * (${a} + ${b - a} * var(--p)))`;
 
-function Folder({ x, project }: { x: number; project: Project }) {
+export function Folder({ x, project }: { x: number; project: Project }) {
   const el = useRef<HTMLAnchorElement>(null);
   const tween = useRef<gsap.core.Tween | null>(null);
   useEffect(() => () => void tween.current?.kill(), []);
