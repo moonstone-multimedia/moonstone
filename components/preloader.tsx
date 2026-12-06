@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { getLenis, markReady, u, unit } from "@/lib/lenis";
+import { getLenis, markReady, u } from "@/lib/lenis";
 
 const STEP = 147; // Figma digit line-height
 const DIGITS = Array.from({ length: 101 }, (_, i) =>
@@ -42,7 +42,7 @@ export function Preloader() {
         // the refs are null if the preloader unmounted mid-tween (dev hot reload)
         if (!bar.current || !reel.current) return;
         bar.current.style.width = `${n.v}%`;
-        reel.current.style.transform = `translateY(${-Math.round(n.v) * STEP * unit()}px)`;
+        reel.current.style.transform = `translateY(${-Math.round(n.v) * STEP * (innerWidth / 1440)}px)`;
       },
     }).to(
       root.current,
@@ -61,7 +61,7 @@ export function Preloader() {
     <div
       id="preloader"
       ref={root}
-      className="fixed inset-0 z-[100] overflow-hidden bg-white"
+      className="fixed inset-0 z-[100] overflow-hidden bg-white max-lg:[--u:calc(100vw/1440)]"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
