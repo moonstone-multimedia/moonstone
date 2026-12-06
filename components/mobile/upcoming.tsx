@@ -13,9 +13,9 @@ export function UpcomingMobile({ showAll = true }: { showAll?: boolean }) {
           </Link>
         )}
 
-        <article className="mx-auto mt-6 max-w-[560px] overflow-hidden rounded-xl bg-black text-left text-white">
-          <div className="relative h-[141px] md:h-[220px]">
-            <Image src={OLINDO.poster} alt={`${OLINDO.title} ${OLINDO.subtitle} poster`} fill sizes="(min-width: 768px) 560px, 350px" className="object-cover object-top" />
+        <article className="mx-auto mt-6 max-w-[440px] overflow-hidden rounded-xl bg-black text-left text-white">
+          <div className="relative aspect-[4/5]">
+            <Image src={OLINDO.poster} alt={`${OLINDO.title} ${OLINDO.subtitle} poster`} fill sizes="(min-width: 768px) 440px, 350px" className="object-cover" />
           </div>
           <div className="p-4 pb-5 md:p-6">
             <p className="text-2xl font-light leading-7">
