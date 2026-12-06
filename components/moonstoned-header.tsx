@@ -34,7 +34,7 @@ export function MoonstonedHeader() {
         { scale: end, x: 0, y: 0, duration: 2.555, ease: "power2.inOut", immediateRender: true },
         1,
       )
-      .add(bounceReveal(wipe.current!), 2); // the same bouncy reveal as the home hero captions
+      .add(bounceReveal(wipe.current!), innerWidth < 1024 ? 3.6 : 2); // the same bouncy reveal as the home hero captions; on phones and tablets it waits until the asterisk has finished growing (1s + 2.555s), on desktop it is unchanged
     return () => void tl.kill();
   }, []);
 
