@@ -57,6 +57,7 @@ docs/         design-system screenshots and open questions
 Things that are not obvious from the file names:
 
 - **1440px design grid.** Figma frames are 1440 wide. Positions and sizes are written in Figma pixels and scaled with `u(n)` (CSS length) and `unit()` (number) from `lib/lenis.ts`, so layouts scale with the viewport width. When Figma says `top: 2099`, write `u(2099)`.
+- **Phones and tablets (below 1024px).** Below `DESKTOP` (1024, `lib/lenis.ts`) `--u` is 1px and every page switches to its own layout, built with Tailwind (`max-lg:` / `lg:hidden`) from the 390px Figma frames and widened for tablets. Each page renders its desktop tree inside `<DesktopOnly>` (`components/desktop-only.tsx`, hidden with CSS and not mounted below 1024, so pins and scroll triggers never run there) next to a `components/mobile/*` tree. Desktop effects that pin (`moon`, `about-intent`, `team-deck`) also return early below `DESKTOP`. Text stays as on the site; only layout follows the mobile frames.
 - **Smooth scroll.** `components/smooth-scroll.tsx` starts Lenis and drives GSAP ScrollTrigger. Scroll to an element with `getLenis().scrollTo(...)`, not `scrollIntoView`.
 - **Site chrome behaviour** (all in `components/`):
   - `header-logo.tsx`: on pages with a photo hero (an element marked `data-hero`) the logo stays in the hero (it scrolls away with it) and the wordmark slides up into the navbar just before the hero ends; other pages show the wordmark from the start.
