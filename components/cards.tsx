@@ -55,13 +55,13 @@ const BANDS = [
   ["edge-b", 0, 684.23, 426.71, 105, `0 0 ${u(25)} ${u(25)}`],
 ] as const;
 
-/** `stack`: phones and tablets, one card per row at the size set by the caller's --u (no scaling to the window height). */
-export function Cards({ stack }: { stack?: boolean }) {
+/** `fixed`: phones and tablets, the row is sized by the caller's --u and is not scaled to the window height. */
+export function Cards({ fixed }: { fixed?: boolean }) {
   const row = useRef<HTMLDivElement>(null);
   // on a short window the three cards are scaled down (from their top edge) so each one fits the screen height;
   // the gap grows as they shrink (25 design px at full size) so they do not crowd each other
   useEffect(() => {
-    if (stack) return;
+    if (fixed) return;
     const fit = () => {
       const s = Math.min(1, (innerHeight - 80) / (789.23 * unit()));
       const gap = (25 + 120 * (1 - s)) / s; // design px in the row's own (scaled) coordinates
@@ -70,9 +70,9 @@ export function Cards({ stack }: { stack?: boolean }) {
     fit();
     addEventListener("resize", fit);
     return () => removeEventListener("resize", fit);
-  }, [stack]);
+  }, [fixed]);
   return (
-    <div ref={row} className={`flex ${stack ? "flex-col items-center" : "justify-center"}`} style={{ gap: u(25) }}>
+    <div ref={row} className="flex justify-center" style={{ gap: u(25) }}>
       {CARDS.map((c) => (
         // the wrapper only slides (no opacity), so the glass layers inside still see the sky behind the card
         <div key={c.title} className="studio-card relative shrink-0" style={{ width: u(426.71), height: u(789.23) }}>
