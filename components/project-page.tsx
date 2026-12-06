@@ -16,6 +16,25 @@ gsap.registerPlugin(ScrollTrigger);
 export function ProjectPage({ project }: { project: Project }) {
   const root = useRef<HTMLElement>(null);
 
+  // the list follows the page, then stops with its last name level with "Link to the video" and scrolls away with the page
+  useEffect(() => {
+    const lists = document.querySelectorAll<HTMLElement>("[data-plist]");
+    const link = project.blocks.find((b) => b.t === "link");
+    if (!link) return;
+    const move = () => {
+      const stop = (link.y - 207.84 - 4 * 34) * unit();
+      const y = -Math.max(0, scrollY - stop);
+      lists.forEach((l) => (l.style.transform = `translateY(${y}px)`));
+    };
+    move();
+    addEventListener("scroll", move, { passive: true });
+    addEventListener("resize", move);
+    return () => {
+      removeEventListener("scroll", move);
+      removeEventListener("resize", move);
+    };
+  }, [project]);
+
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
@@ -75,6 +94,7 @@ export function ProjectPage({ project }: { project: Project }) {
 function ProjectList({ current, blend }: { current: string; blend?: boolean }) {
   return (
     <nav
+      data-plist
       aria-label={blend ? "Projects" : undefined}
       aria-hidden={blend ? undefined : true}
       className={`fixed z-40 ${blend ? "mix-blend-difference" : "pointer-events-none"}`}
