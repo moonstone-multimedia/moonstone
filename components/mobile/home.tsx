@@ -1,17 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
-import { AboutCta } from "@/components/about-cta";
+import { MoonMobile } from "@/components/mobile/moon";
 import { HeroCaption } from "@/components/mobile/hero-caption";
 import { LoopVideo } from "@/components/loop-video";
 import { UpcomingMobile } from "@/components/mobile/upcoming";
 
 const STATS = ["25+ Artists Collaborated With", "50+ Projects Delivered", "15+ Brands Worked With", "10+ Live Experiences Produced"];
-
-const STUDIOS = [
-  { title: "Moonstone*d", text: "A creative agency building brands through strategy and design.", href: "/moonstoned", photo: "/img/card-moonstoned-color.png" },
-  { title: "Moonstone Multimedia", text: "An independent record label and production house shaping stories.", href: "/about", photo: "/img/card-multimedia-color.png" },
-  { title: "Moonstone Events & IP", text: "Representing and supporting independent artists across India.", href: "/events", photo: "/img/card-artists-color.png" },
-];
 
 /** Home for phones and tablets (Figma "Homepage / Mobile"): hero, upcoming event, statement, studios, horizon. The desktop page keeps its pinned moon. */
 export function HomeMobile() {
@@ -42,32 +34,7 @@ export function HomeMobile() {
         </div>
       </section>
 
-      <section className="grid gap-4 bg-white px-5 pb-10 md:grid-cols-3 md:px-10">
-        {STUDIOS.map((c) => (
-          <Link key={c.title} href={c.href} className="group relative block aspect-[3/4] overflow-hidden rounded-3xl bg-ink text-white md:aspect-[3/5]">
-            <Image src={c.photo} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5 pt-16">
-              <strong className="block text-xl font-medium">{c.title}</strong>
-              <span className="mt-1 block text-sm font-light leading-5">{c.text}</span>
-            </span>
-          </Link>
-        ))}
-      </section>
-
-      {/* the horizon: dusk fading from white into the night, the hills at the bottom */}
-      <section aria-hidden className="relative h-[min(110vw,560px)] overflow-hidden bg-white" style={{ backgroundImage: "linear-gradient(to bottom, #fff 0%, #c0cfd8 14%, #81a0b2 28%, #41708b 44%, #024064 60%, #0c3046 74%, #141611 90%)" }}>
-        <div className="absolute inset-x-0 bottom-0 h-[67vw] max-h-[420px] overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/img/hills-1.jpg"
-            alt=""
-            className="absolute left-1/2 max-w-none -translate-x-1/2"
-            style={{ width: "170%", top: "-9vw", maskImage: "linear-gradient(to bottom, transparent, #000 35%)", WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 35%)" }}
-          />
-        </div>
-      </section>
-
-      <AboutCta />
+      <MoonMobile />
     </div>
   );
 }
