@@ -91,7 +91,7 @@ function ProjectList({ current, blend }: { current: string; blend?: boolean }) {
                 aria-current={on ? "page" : undefined}
                 tabIndex={blend ? undefined : -1}
                 className={`inline-block whitespace-nowrap transition-colors duration-300 ease-out ${
-                  show ? (blend ? "pointer-events-auto text-white/50 hover:text-white" : "pointer-events-auto text-crimson") : "invisible"
+                  show ? (blend ? "pointer-events-auto text-white underline decoration-transparent underline-offset-4 hover:decoration-current" : "pointer-events-auto text-crimson") : "invisible"
                 }`}
               >
                 {p.name}
