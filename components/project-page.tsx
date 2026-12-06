@@ -8,7 +8,7 @@ import { AboutCta } from "@/components/about-cta";
 import { ctaEnd } from "@/lib/cta";
 import { duskOnWhite } from "@/lib/dusk";
 import { u, unit } from "@/lib/lenis";
-import { PROJECT_PHOTO, PROJECT_TEXT, PROJECTS, type Project } from "@/lib/projects";
+import { PROJECT_TEXT, PROJECTS, type Project } from "@/lib/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -58,8 +58,16 @@ export function ProjectPage({ project }: { project: Project }) {
 
       {project.blocks.map((b, i) =>
         b.t === "img" ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={i} data-rise src={PROJECT_PHOTO} alt="" loading="lazy" className="absolute max-w-none object-cover" style={{ left: u(b.x), top: u(b.y), width: u(b.w), height: u(b.h), borderRadius: u(4) }} />
+          <div key={i} data-rise className="absolute overflow-hidden" style={{ left: u(b.x), top: u(b.y), width: u(b.w), height: u(b.h), borderRadius: u(4) }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={b.src}
+              alt=""
+              loading="lazy"
+              className="absolute max-w-none object-cover"
+              style={b.crop ? { width: `${b.crop.w}%`, height: `${b.crop.h}%`, left: `${b.crop.l}%`, top: `${b.crop.t}%` } : { inset: 0, width: "100%", height: "100%" }}
+            />
+          </div>
         ) : b.t === "text" ? (
           <p key={i} data-rise className="absolute" style={{ left: u(b.x), top: u(b.y), width: u(b.w), fontSize: u(b.heading ? 20 : 16), lineHeight: b.heading ? u(14) : u(20.8) }}>
             {b.text ?? PROJECT_TEXT}
