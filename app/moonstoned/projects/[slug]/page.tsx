@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { ProjectPage } from "@/components/project-page";
 import { projectBySlug, projectPage, PROJECTS } from "@/lib/projects";
@@ -12,7 +13,8 @@ export async function generateMetadata({ params }: PageProps<"/moonstoned/projec
   return project ? metadataFor(projectPage(project)) : {};
 }
 
-export default async function Page({ params }: PageProps<"/moonstoned/projects/[slug]">) {
+// params is read inside Suspense so the page shell does not depend on one URL (instant navigation)
+async function Project({ params }: Pick<PageProps<"/moonstoned/projects/[slug]">, "params">) {
   const project = projectBySlug((await params).slug);
   if (!project) notFound();
   return (
@@ -20,5 +22,13 @@ export default async function Page({ params }: PageProps<"/moonstoned/projects/[
       <JsonLd data={pageGraph(projectPage(project))} />
       <ProjectPage project={project} />
     </>
+  );
+}
+
+export default function Page({ params }: PageProps<"/moonstoned/projects/[slug]">) {
+  return (
+    <Suspense fallback={null}>
+      <Project params={params} />
+    </Suspense>
   );
 }
