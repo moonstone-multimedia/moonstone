@@ -3,20 +3,30 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { CTA_HOVER } from "@/lib/cta";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CTA_HOVER, CTA_TAP } from "@/lib/cta";
 import { bounceReveal } from "@/lib/reveal";
 import { u } from "@/lib/lenis";
 
 /** Figma "cta": the grey box opens with "Let's build something." when the pointer enters it. */
+gsap.registerPlugin(ScrollTrigger);
+
 export function AboutCta({ top = 2796 }: { top?: number }) {
   const box = useRef<HTMLAnchorElement>(null);
+  const small = useRef<HTMLAnchorElement>(null);
+  const holder = useRef<HTMLDivElement>(null);
   const shown = useRef(false);
+  const shownSmall = useRef(false);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set(box.current, { width: "100%" });
-      shown.current = true;
+      gsap.set([box.current, small.current], { width: "100%" });
+      shown.current = shownSmall.current = true;
+      return;
     }
+    // phones and tablets have no hover: the box opens when it scrolls into view (or on the first tap)
+    const st = ScrollTrigger.create({ trigger: holder.current, start: "top 85%", once: true, onEnter: showSmall });
+    return () => st.kill();
   }, []);
 
   const show = () => {
@@ -24,13 +34,24 @@ export function AboutCta({ top = 2796 }: { top?: number }) {
     shown.current = true;
     bounceReveal(box.current!, 105);
   };
+  function showSmall() {
+    if (shownSmall.current || !small.current) return;
+    shownSmall.current = true;
+    bounceReveal(small.current, 105);
+  }
 
   return (
     <>
-      {/* phone and tablet: a plain full-width block, as in the mobile frames */}
-      <Link data-cta href="/contact" className="relative block bg-white py-[42px] text-center text-[28px] leading-[30px] text-black md:text-[36px] md:leading-[40px] lg:hidden">
-        Let’s <em className="font-medium text-crimson">build</em> something.
-      </Link>
+      {/* phone and tablet: the same grey box that opens over the line, with a press (tap) lift instead of the hover */}
+      <div ref={holder} data-cta className="relative bg-white px-5 py-10 md:px-10 lg:hidden" onPointerDown={showSmall}>
+        <Link ref={small} href="/contact" className={`relative block h-[190px] overflow-hidden bg-[#eee] text-black md:h-[260px] ${CTA_TAP}`} style={{ width: 0 }}>
+          <div className="flex h-full items-center justify-center text-center text-[30px] leading-[36px] md:text-[56px] md:leading-[64px]" style={{ width: "calc(100vw - 40px)" }}>
+            <p>
+              Let’s <em className="font-medium text-crimson">build</em> something.
+            </p>
+          </div>
+        </Link>
+      </div>
     <div
       data-cta
       className="absolute max-lg:hidden"
