@@ -252,7 +252,7 @@ export function TeamDeck({ flow }: { flow?: boolean }) {
               height: u(CARD.h),
               borderRadius: u(25),
               // Figma: dark grey at the top left going to a faint blue-grey at the bottom right, with a thin blue edge on the left and bottom
-              background: "linear-gradient(rgba(217,217,217,0.2), rgba(217,217,217,0.2)), linear-gradient(160deg, #0a0a0a 30%, #1b2a38 100%)",
+              background: "linear-gradient(rgba(217,217,217,0.2), rgba(217,217,217,0.2)), linear-gradient(160deg, #0a0a0a 25%, #183246 100%)",
               boxShadow: "inset 1.5px -1.5px 2px -1px rgba(40,140,255,0.5)",
               zIndex: TEAM.length - i,
               touchAction: mode === "touch" ? "pan-y" : undefined,
