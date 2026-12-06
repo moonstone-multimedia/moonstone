@@ -61,7 +61,7 @@ export function MoonMobile() {
         once: true,
         onEnter: () => {
           glass.forEach((g) => (g.style.backdropFilter = "none"));
-          gsap.to(cards, { y: 0, duration: 0.3, stagger: 0.1, ease: "power3.out", onComplete: () => glass.forEach((g, i) => (g.style.backdropFilter = saved[i])) });
+          gsap.to(cards, { y: 0, duration: 0.45, stagger: 0.12, ease: "power3.out", onComplete: () => glass.forEach((g, i) => (g.style.backdropFilter = saved[i])) });
         },
       }),
     );
@@ -74,11 +74,11 @@ export function MoonMobile() {
           const { cy, d } = dome();
           gsap
             .timeline()
-            .to(ball.current, { top: cy, duration: 0.3, ease: "power2.out" }, 0)
-            .to(ball.current, { width: d, height: d, backgroundColor: "#fff", backdropFilter: "blur(0px)", duration: 0.3, ease: "power2.inOut" }, 0.05)
-            .to(front.current, { opacity: 1, duration: 0.15 }, 0.2)
-            .to(box.current, { width: "105%", duration: 0.2, ease: "power2.out" }, 0.3)
-            .to(box.current, { width: "100%", duration: 0.1, ease: "sine.out" });
+            .to(ball.current, { top: cy, duration: 0.7, ease: "power2.out" }, 0)
+            .to(ball.current, { width: d, height: d, backgroundColor: "#fff", backdropFilter: "blur(0px)", duration: 0.9, ease: "power2.inOut" }, 0.1)
+            .to(front.current, { opacity: 1, duration: 0.3 }, 0.7)
+            .to(box.current, { width: "105%", duration: 0.35, ease: "power2.out" }, 1)
+            .to(box.current, { width: "100%", duration: 0.15, ease: "sine.out" });
         },
       }),
     );
@@ -95,11 +95,11 @@ export function MoonMobile() {
       className="relative overflow-hidden"
       style={{ backgroundImage: "linear-gradient(to bottom, #fff 0%, #c0cfd8 12%, #81a0b2 25%, #41708b 42%, #024064 62%, #0c3046 78%, #141611 100%)" }}
     >
-      <div data-row className="flex justify-center px-3 pb-8 pt-10" style={{ "--u": "calc((min(100vw, 900px) - 24px) / 1330.1)" } as React.CSSProperties}>
+      <div data-row className="relative z-10 flex justify-center px-3 pb-0 pt-10" style={{ "--u": "calc((min(100vw, 900px) - 24px) / 1330.1)" } as React.CSSProperties}>
         <Cards fixed />
       </div>
 
-      <div ref={scene} className="relative" style={{ "--u": `calc(min(100vw, 640px) / ${SCENE})`, height: u(1024 + HILL_TOP), marginTop: 56 } as React.CSSProperties}>
+      <div ref={scene} className="relative" style={{ "--u": `calc(min(100vw, 640px) / ${SCENE})`, height: u(1024 + HILL_TOP), marginTop: -60 } as React.CSSProperties}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/img/hills-1.jpg" alt="" className="absolute max-w-none" style={{ left: `calc(50% - ${u(770)})`, top: u(HILL_TOP), width: u(1539.849), height: u(1024) }} />
         <div
