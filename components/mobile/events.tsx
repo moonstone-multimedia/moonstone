@@ -50,12 +50,14 @@ function IpBlock({ ip, i }: { ip: Ip; i: number }) {
 export function EventsMobile() {
   return (
     <div className="bg-white text-black lg:hidden">
-      <section data-hero className="relative h-[min(525px,100svh)] overflow-hidden bg-ink text-white md:h-[min(640px,100svh)]">
+      <section data-hero className="relative h-svh overflow-hidden bg-ink text-white">
         <LoopVideo name="hero" priority className="absolute inset-0 size-full object-cover" />
-        <p className="absolute bottom-[calc(19vw+36px)] left-5 text-sm font-light md:text-xl">Where creative concepts turn into cultural experiences.</p>
-        <p aria-hidden className="absolute bottom-6 left-5 text-[19vw] font-bold leading-none tracking-tight md:text-[16vw]">
-          EVENTS
-        </p>
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+          <p className="text-sm font-light md:text-xl">Where creative concepts turn into cultural experiences.</p>
+          <p aria-hidden className="mt-3 text-[19vw] font-bold leading-none tracking-tight md:text-[16vw]">
+            EVENTS
+          </p>
+        </div>
       </section>
       <UpcomingMobile showAll={false} />
       {IPS.map((ip, i) => (

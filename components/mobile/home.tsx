@@ -17,7 +17,7 @@ const STUDIOS = [
 export function HomeMobile() {
   return (
     <div className="lg:hidden">
-      <section data-hero className="relative h-[min(520px,100svh)] overflow-hidden bg-ink md:h-[min(640px,100svh)]">
+      <section data-hero className="relative h-svh overflow-hidden bg-ink">
         <LoopVideo name="hero" priority className="absolute inset-0 size-full object-cover" />
         <HeroCaption />
       </section>

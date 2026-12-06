@@ -29,14 +29,14 @@ export function HeroCaption() {
   }, []);
 
   return (
-    <div className="pointer-events-none absolute bottom-8 left-5 text-[32px] leading-[60px] md:bottom-12 md:left-8 md:text-[48px] md:leading-[84px]">
+    <div className="pointer-events-none absolute left-1/2 top-1/2 h-[60px] w-0 text-[32px] leading-[60px] md:h-[84px] md:text-[48px] md:leading-[84px]">
       {(
         [
           [a, "culture in motion"],
           [b, "ideas in action"],
         ] as const
       ).map(([ref, text]) => (
-        <div key={text} className="absolute bottom-0 left-0 whitespace-nowrap px-5 md:px-7">
+        <div key={text} className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap px-5 md:px-7">
           <span className="invisible block">{text}</span>
           <div ref={ref} className="absolute left-0 top-0 flex h-full items-center overflow-hidden bg-white text-black">
             <span className="px-5 md:px-7">{text}</span>

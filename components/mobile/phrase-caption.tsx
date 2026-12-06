@@ -26,7 +26,7 @@ export function PhraseCaption() {
   }, []);
 
   return (
-    <div ref={root} className="absolute inset-x-5 bottom-8 h-14 text-[40px] leading-[56px] text-white md:inset-x-10 md:bottom-12 md:h-20 md:text-[60px] md:leading-[80px]">
+    <div ref={root} className="absolute inset-x-5 top-1/2 h-14 -translate-y-1/2 text-center text-[40px] leading-[56px] text-white md:inset-x-10 md:h-20 md:text-[60px] md:leading-[80px]">
       {PHRASES.map(([a, b]) => (
         <p key={a} data-phrase className="absolute inset-x-0 bottom-0 whitespace-nowrap">
           {a}

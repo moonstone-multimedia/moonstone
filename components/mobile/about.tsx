@@ -9,7 +9,7 @@ import { TEAM } from "@/lib/team";
 export function AboutMobile({ copy }: { copy: React.ReactNode }) {
   return (
     <div className="lg:hidden">
-      <section data-hero className="relative h-[min(444px,100svh)] overflow-hidden bg-ink md:h-[min(600px,100svh)]">
+      <section data-hero className="relative h-svh overflow-hidden bg-ink">
         <LoopVideo name="about-header" priority className="absolute inset-0 size-full object-cover" />
         <PhraseCaption />
       </section>

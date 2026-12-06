@@ -9,9 +9,9 @@ export function MoonstonedMobile() {
   const scale = { "--u": "calc((min(100vw, 640px) - 40px) / 840)" } as React.CSSProperties;
   return (
     <div className="bg-white text-black lg:hidden">
-      <section data-hero className="relative h-[min(500px,100svh)] overflow-hidden bg-ink md:h-[min(620px,100svh)]">
+      <section data-hero className="relative h-svh overflow-hidden bg-ink">
         <LoopVideo name="hero" priority className="absolute inset-0 size-full object-cover" />
-        <div className="absolute bottom-16 left-5" style={scale}>
+        <div className="absolute inset-0 flex flex-col items-center justify-center" style={scale}>
           <div className="relative" style={{ width: "calc(var(--u) * 840)", height: "calc(var(--u) * 100)" }}>
             <h1 className="sr-only">Moonstone*d</h1>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -21,7 +21,7 @@ export function MoonstonedMobile() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/img/moonstoned/asterisk-small.svg" alt="" className="absolute" style={{ left: "calc(var(--u) * 732)", top: "calc(var(--u) * -30)", width: "calc(var(--u) * 52)", height: "calc(var(--u) * 49.6)" }} />
           </div>
-          <p className="mt-3 text-xl font-light text-white md:text-[28px]">
+          <p className="mt-3 text-center text-xl font-light text-white md:text-[28px]">
             Built by <em className="text-crimson">multi hatters.</em>
           </p>
         </div>
