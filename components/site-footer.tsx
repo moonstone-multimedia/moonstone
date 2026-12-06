@@ -45,13 +45,16 @@ export function SiteFooter() {
   // easter egg: five quick clicks on the mascot open the hidden /meow page
   const taps = useRef<number[]>([]);
   const tap = () => {
-    if (matchMedia("(max-width: 1023px)").matches) blink();
     const now = Date.now();
     taps.current = [...taps.current.filter((t) => now - t < 2000), now];
     if (taps.current.length >= 5) {
       taps.current = [];
       router.push("/meow");
     }
+  };
+  const onMascotClick = () => {
+    tap();
+    if (matchMedia("(max-width: 1023px)").matches) blink();
   };
   // phones and tablets have no hover: the mascot blinks by itself every 3 seconds, and on every tap
   const blink = () => {
@@ -152,7 +155,7 @@ export function SiteFooter() {
 
       <div
         className="absolute max-lg:left-1/2! max-lg:-translate-x-1/2"
-        onClick={tap}
+        onClick={onMascotClick}
         onPointerEnter={() => setWink(true)}
         onPointerLeave={() => setWink(false)}
         style={{
