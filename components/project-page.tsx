@@ -15,6 +15,15 @@ gsap.registerPlugin(ScrollTrigger);
 /** Figma "Projects" frames (1440 wide): dusk at the top, the project list on the left, the title, the work, then CTA and footer. */
 export function ProjectPage({ project }: { project: Project }) {
   const root = useRef<HTMLElement>(null);
+  const nav = useRef<HTMLElement>(null);
+
+  // the list stays beside the page like a sidebar; once the dusk has scrolled away behind it the text turns dark
+  useEffect(() => {
+    const set = () => nav.current?.toggleAttribute("data-light", scrollY > 440 * unit());
+    set();
+    addEventListener("scroll", set, { passive: true });
+    return () => removeEventListener("scroll", set);
+  }, []);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -34,14 +43,14 @@ export function ProjectPage({ project }: { project: Project }) {
     <main ref={root} className="relative overflow-hidden bg-white text-black" style={{ height: u(ctaEnd(project.cta)) }}>
       <div aria-hidden className="absolute inset-x-0 top-0" style={{ height: u(1018.4), backgroundImage: duskOnWhite }} />
 
-      <nav aria-label="Projects" className="absolute text-white" style={{ left: u(60), top: u(207.84), fontSize: u(20) }}>
+      <nav ref={nav} aria-label="Projects" className="group fixed z-40" style={{ left: u(60), top: u(207.84), fontSize: u(20) }}>
         <ul>
           {PROJECTS.map((p) => (
             <li key={p.slug} data-in style={{ height: u(34), lineHeight: u(14) }}>
               <Link
                 href={`/moonstoned/projects/${p.slug}`}
                 aria-current={p.slug === project.slug ? "page" : undefined}
-                className={`inline-block whitespace-nowrap transition-colors duration-300 ease-out ${p.slug === project.slug ? "text-crimson" : "text-white/50 hover:text-white"}`}
+                className={`inline-block whitespace-nowrap transition-colors duration-300 ease-out ${p.slug === project.slug ? "text-crimson" : "text-white/50 hover:text-white group-data-[light]:text-black/45 group-data-[light]:hover:text-black"}`}
               >
                 {p.name}
               </Link>
