@@ -16,7 +16,7 @@ Things to confirm with the client or finish later.
 - As of November 26, 2026 the event date (November 14) has passed, but it is still shown as "Upcoming" and its page publishes a scheduled `MusicEvent` to search engines. Update or remove it in `lib/events.ts` (see `docs/seo.md`).
 
 ## Contact details
-- The Contact page lists contact@moonstonemultimedia.com and +91 9073822783; the Privacy Policy and Terms list moonstonemultimedia@gmail.com and +91 98743 25470. The search-engine data (Organization JSON-LD) uses the Contact page values. Which should the legal pages show?
+- Resolved: the Contact page now shows +91 98743 25470 and the two emails (queries, sponsorship), matching the legal pages and the search-engine data.
 
 ## Moonstone*d page
 - The header text in Figma reads "Builty by multi hatters."; the site shows "Built by multi hatters." (likely typo). Please confirm.
