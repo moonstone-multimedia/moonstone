@@ -4,7 +4,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { DESKTOP, getLenis, u, unit } from "@/lib/lenis";
+import { DESKTOP, getLenis, u, unit as deskUnit, unitAt } from "@/lib/lenis";
 import { TEAM } from "@/lib/team";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -20,7 +20,7 @@ const GHOSTS = [
 ]; // two faded cards behind the stack; they go when the 4th and 5th card have left
 
 type Mode = "mouse" | "touch" | "still";
-const FINE = "(hover: hover) and (pointer: fine)";
+const FINE = "(hover: hover) and (pointer: fine) and (min-width: 1024px)"; // below 1024 the deck is swiped, with a finger or a mouse
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const getMode = (): Mode => (matchMedia(REDUCED).matches ? "still" : matchMedia(FINE).matches ? "mouse" : "touch");
 const subscribe = (cb: () => void) => {
@@ -67,7 +67,7 @@ const Face = ({ s, name, role, photo, size, dim }: { s: number; name: string; ro
  * Figma "About" team deck. Mouse: the section pins and the cards fly off to the right as you scroll (scrubbed).
  * Touch: the top card follows the finger and leaves in the direction of the swipe. The last card stays.
  */
-export function TeamDeck() {
+export function TeamDeck({ flow }: { flow?: boolean }) {
   const wrap = useRef<HTMLDivElement>(null);
   const fit = useRef<HTMLDivElement>(null);
   const dragged = useRef(false); // a swipe on touch must not count as a click
@@ -77,7 +77,7 @@ export function TeamDeck() {
     if (dragged.current) return void (dragged.current = false);
     const row = document.getElementById(`team-${i}`);
     if (!row) return;
-    const offset = -120 * unit();
+    const offset = -120 * deskUnit();
     const lenis = getLenis();
     if (lenis) lenis.scrollTo(row, { offset, duration: 1.6 });
     else scrollTo({ top: row.getBoundingClientRect().top + scrollY + offset, behavior: "auto" });
@@ -85,8 +85,10 @@ export function TeamDeck() {
   const mode = useSyncExternalStore(subscribe, getMode, () => "still" as Mode);
 
   useEffect(() => {
-    if (mode === "still" || innerWidth < DESKTOP) return;
+    if (mode === "still" || (flow && innerWidth >= DESKTOP)) return; // the phone copy sleeps on desktop widths (it is hidden there)
     const el = wrap.current!;
+    // design px to screen px: the screen width on desktop, the scale the phone layout gave this deck below it
+    const unit = () => (innerWidth >= DESKTOP ? deskUnit() : unitAt(el));
     const inner = fit.current!;
     const cards = gsap.utils.toArray<HTMLElement>("[data-card]", el);
     const ghosts = gsap.utils.toArray<HTMLElement>("[data-ghost]", el);
@@ -197,11 +199,15 @@ export function TeamDeck() {
       gsap.set([...cards, ...ghosts], { clearProps: "transform,opacity" });
       gsap.set(texts, { opacity: (i) => (i ? 0 : 1) });
     };
-  }, [mode]);
+  }, [mode, flow]);
 
   return (
-    <div ref={wrap} className="absolute left-0 w-full text-black" style={{ top: "calc(var(--u) * (1932 + var(--intent-extra, 0)))", height: u(773) }}>
-      <div ref={fit} className="absolute inset-0">
+    <div
+      ref={wrap}
+      className={`${flow ? "relative" : "absolute left-0"} w-full text-black`}
+      style={flow ? { height: u(773) } : { top: "calc(var(--u) * (1932 + var(--intent-extra, 0)))", height: u(773) }}
+    >
+      <div ref={fit} className={flow ? "absolute left-1/2 top-0 h-full -translate-x-1/2" : "absolute inset-0"} style={flow ? { width: u(1440) } : undefined}>
         <h2
           className="absolute w-full text-center text-white"
           style={{ top: u(0.29), fontSize: u(60), fontWeight: 300 }}
@@ -238,7 +244,7 @@ export function TeamDeck() {
             aria-label={`${m.name}: read more below`}
             onClick={() => goTo(i)}
             onKeyDown={(e) => e.key === "Enter" && goTo(i)}
-            className="glass-rim absolute cursor-pointer select-none"
+            className="glass-rim deck-glow absolute cursor-pointer select-none"
             style={{
               left: u(CARD.left),
               top: u(CARD.top),

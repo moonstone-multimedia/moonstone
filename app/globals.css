@@ -171,3 +171,15 @@ form textarea:-webkit-autofill {
     animation: none;
   }
 }
+
+/* phone and tablet team deck: a soft blue glow breathes round the cards so people see they can be tapped */
+@keyframes deck-glow {
+  50% {
+    box-shadow: 0 0 34px 6px rgba(120, 190, 255, 0.55), inset 0 0 28px rgba(120, 190, 255, 0.28);
+  }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .deck-glow {
+    animation: deck-glow 2.6s ease-in-out infinite;
+  }
+}
