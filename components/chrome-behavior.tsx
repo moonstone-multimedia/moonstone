@@ -25,7 +25,6 @@ export function ChromeBehavior() {
     const pill = document.querySelector<HTMLElement>("[data-pill]");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hero = document.querySelector("[data-hero]");
-    const cta = document.querySelector("[data-cta]");
     const footer = document.querySelector("footer");
 
     let enabled = !hero;
@@ -72,7 +71,8 @@ export function ChromeBehavior() {
         }),
       );
     }
-    if (pill && cta) {
+    // pages that stream in (the project pages read their route inside Suspense) mount the CTA box after this effect has run
+    const watchCta = (cta: Element) => {
       triggers.push(
         ScrollTrigger.create({
           trigger: cta,
@@ -83,11 +83,27 @@ export function ChromeBehavior() {
           onToggle: (self) => gsap.to(pill, { autoAlpha: self.isActive ? 0 : 1, duration: 0.3, overwrite: "auto" }),
         }),
       );
+    };
+    let observer: MutationObserver | undefined;
+    if (pill) {
+      const cta = document.querySelector("[data-cta]");
+      if (cta) watchCta(cta);
+      else {
+        observer = new MutationObserver(() => {
+          const found = document.querySelector("[data-cta]");
+          if (!found) return;
+          observer?.disconnect();
+          watchCta(found);
+          ScrollTrigger.refresh();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
     }
 
     return () => {
       removeEventListener("scroll", onScroll);
       nav.forEach((n) => n.removeEventListener("focusin", onFocus));
+      observer?.disconnect();
       triggers.forEach((t) => t.kill());
       gsap.set(nav, { clearProps: "transform,opacity,visibility" });
       if (pill) gsap.set(pill, { clearProps: "opacity,visibility" });
