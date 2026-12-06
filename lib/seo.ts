@@ -182,7 +182,7 @@ export function siteGraph(social: string[]) {
 
 /** WebPage + BreadcrumbList for one page, plus any extra page-specific entities. */
 export function pageGraph(p: PageSeo, extra: object[] = [], type = "WebPage") {
-  const crumbs = p.path === "/" ? [] : [page("/"), ...(p.path.startsWith("/events/") ? [page("/events")] : []), p];
+  const crumbs = p.path === "/" ? [] : [page("/"), ...(p.path.startsWith("/events/") ? [page("/events")] : []), ...(p.path.startsWith("/moonstoned/projects/") ? [page("/moonstoned")] : []), p];
   return {
     "@context": "https://schema.org",
     "@graph": [
