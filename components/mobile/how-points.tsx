@@ -7,7 +7,7 @@ import { POINTS } from "@/lib/how-points";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** The four points down a line: the crimson bar fills as you scroll and each number lights up when the bar reaches it (as on desktop). */
+/** The four points down a line: the line (black with a crimson outline) fills crimson as you scroll and each number lights up when the bar reaches it (as on desktop). */
 export function HowPoints() {
   const root = useRef<HTMLElement>(null);
   const fill = useRef<HTMLDivElement>(null);
@@ -34,8 +34,8 @@ export function HowPoints() {
 
   return (
     <section ref={root} aria-label="How we work, in detail" className="relative mx-auto max-w-[640px] px-5 pb-16 md:px-10">
-      <div aria-hidden className="absolute bottom-16 left-[43px] top-6 w-0.5 bg-grid md:left-[63px]" />
-      <div ref={fill} aria-hidden className="absolute bottom-16 left-[43px] top-6 w-0.5 origin-top bg-crimson md:left-[63px]" style={{ transform: "scaleY(0)" }} />
+      <div aria-hidden className="absolute bottom-16 left-[40px] top-6 w-2 rounded-full border border-crimson bg-ink md:left-[60px]" />
+      <div ref={fill} aria-hidden className="absolute bottom-16 left-[41px] top-6 w-1.5 origin-top rounded-full bg-crimson md:left-[61px]" style={{ transform: "scaleY(0)" }} />
       <ol className="space-y-10">
         {POINTS.map((p, i) => (
           <li key={p.title} className="relative pl-[58px]">
