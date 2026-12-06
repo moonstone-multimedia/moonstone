@@ -4,29 +4,13 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { u, unit } from "@/lib/lenis";
+import { ITEMS } from "@/lib/about-items";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const LOCK = 1000; // design px of scroll while the block is pinned
 const BOX = { top: 1070, height: 610 }; // the pinned box (design px): the About copy, the titles and the text under them
 const CLEAR = "rgba(255,255,255,0)"; // transparent that tweens to white without going grey
-
-const ITEMS = [
-  {
-    key: "ideal",
-    title: "The Ideal",
-    left: 262,
-    width: 246,
-    text: "To shape a creative landscape where independent voices thrive, new ideas find their audience, and culture continues to move forward.",
-  },
-  {
-    key: "intent",
-    title: "The Intent",
-    left: 890.5,
-    width: 270,
-    text: "To connect talent, ideas, and opportunities across disciplines, creating the conditions for artists, brands, and creative projects to grow with purpose and individuality.",
-  },
-] as const;
 
 const query = "(prefers-reduced-motion: reduce)";
 const subscribe = (cb: () => void) => {

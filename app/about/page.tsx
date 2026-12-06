@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { LoopVideo } from "@/components/loop-video";
 import { JsonLd } from "@/components/json-ld";
 import { page, pageGraph, pageMetadata } from "@/lib/seo";
+import { DesktopOnly } from "@/components/desktop-only";
+import { AboutMobile } from "@/components/mobile/about";
 import { AboutCaption } from "@/components/about-caption";
 import { AboutCta } from "@/components/about-cta";
 import { AboutIntent } from "@/components/about-intent";
@@ -21,10 +23,36 @@ const LOCK = "var(--intent-extra, 0)";
 // the dusk runs as before down to the last bio (y 7000), then fades to white by 7260 so the CTA box sits on white, not on the blue
 const CTA_TOP = 7300;
 
+const ABOUT_COPY = (
+  <>
+        <p>
+          Every new sound deserves a space to grow. Every story deserves a visual language of its own. But for independent
+          creativity to truly thrive, it needs more than talent, it needs an ecosystem that nurtures, produces, and sustains
+          it.
+        </p>
+        <p>
+          Moonstone Multimedia was born out of this very realisation. What began as a vision to bridge the worlds of music and
+          visual storytelling has evolved into a multidisciplinary production house and record label. Along the way, we
+          recognised that creating art was only one part of the equation; bringing artists and audiences together was just as
+          essential.
+        </p>
+        <p>
+          That understanding led us into curating live experiences, building platforms for independent voices, and creating
+          spaces where artistic expression could find its community.
+        </p>
+        <p>
+          Today, Moonstone exists at the intersection of sound, cinema, and culture, driven by a simple belief: the magic lies
+          in creation, but its true power lies in everything it sets in motion.
+        </p>
+  </>
+);
+
 export default function Page() {
   return (
-    <main className="relative overflow-hidden bg-white text-black" style={{ height: `calc(var(--u) * (${ctaEnd(CTA_TOP)} + ${EXTRA} + ${LOCK}))` }}>
+    <main className="relative overflow-hidden bg-white text-black max-lg:h-auto!" style={{ height: `calc(var(--u) * (${ctaEnd(CTA_TOP)} + ${EXTRA} + ${LOCK}))` }}>
       <JsonLd data={pageGraph(page("/about"), [], "AboutPage")} />
+      <h1 className="sr-only">About Moonstone</h1>
+      <DesktopOnly>
       {/* animated photo header */}
       <LoopVideo
         data-hero
@@ -33,7 +61,6 @@ export default function Page() {
         className="absolute left-0 top-0 max-w-none object-cover"
         style={{ width: u(1440), height: u(1024) }}
       />
-      <h1 className="sr-only">About Moonstone</h1>
       <AboutCaption />
 
       {/* white fade over the photo, then down through blue to near black; and back up through blue to white */}
@@ -60,25 +87,7 @@ export default function Page() {
 
       {/* longer copy than the Figma paragraph, so it is set a little smaller to stay above the Ideal / Intent titles; it stays on screen with them while they are scroll-locked */}
       <AboutIntent>
-        <p>
-          Every new sound deserves a space to grow. Every story deserves a visual language of its own. But for independent
-          creativity to truly thrive, it needs more than talent, it needs an ecosystem that nurtures, produces, and sustains
-          it.
-        </p>
-        <p>
-          Moonstone Multimedia was born out of this very realisation. What began as a vision to bridge the worlds of music and
-          visual storytelling has evolved into a multidisciplinary production house and record label. Along the way, we
-          recognised that creating art was only one part of the equation; bringing artists and audiences together was just as
-          essential.
-        </p>
-        <p>
-          That understanding led us into curating live experiences, building platforms for independent voices, and creating
-          spaces where artistic expression could find its community.
-        </p>
-        <p>
-          Today, Moonstone exists at the intersection of sound, cinema, and culture, driven by a simple belief: the magic lies
-          in creation, but its true power lies in everything it sets in motion.
-        </p>
+        {ABOUT_COPY}
       </AboutIntent>
 
       <TeamDeck />
@@ -91,6 +100,8 @@ export default function Page() {
       <div className="absolute left-0" style={{ top: `calc(var(--u) * (${EXTRA} + ${LOCK}))` }}>
         <AboutCta top={CTA_TOP} />
       </div>
+      </DesktopOnly>
+      <AboutMobile copy={ABOUT_COPY} />
     </main>
   );
 }
