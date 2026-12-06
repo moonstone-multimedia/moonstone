@@ -17,9 +17,12 @@ export function MoonstonedHeader() {
 
   useEffect(() => {
     const k = unitAt(wipe.current!);
+    // below 1024 the screen is taller than the 1440 x 1024 stage, so the asterisk ends bigger, enough to cover the whole hero (desktop stays at 1)
+    const hero = wipe.current!.closest("section")!;
+    const end = innerWidth < 1024 ? Math.max(1, (Math.hypot(hero.clientWidth, hero.clientHeight) / 2 / (k * 883)) * 1.1) : 1;
     gsap.set(wipe.current, { width: 0 });
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set(star.current, { scale: 1, x: 0, y: 0 });
+      gsap.set(star.current, { scale: end, x: 0, y: 0 });
       gsap.set(wipe.current, { width: "100%" });
       return;
     }
@@ -28,7 +31,7 @@ export function MoonstonedHeader() {
       .fromTo(
         star.current,
         { scale: SMALL.w / BIG.w, x: (SMALL.cx - 720) * k, y: (SMALL.cy - 512) * k },
-        { scale: 1, x: 0, y: 0, duration: 2.555, ease: "power2.inOut", immediateRender: true },
+        { scale: end, x: 0, y: 0, duration: 2.555, ease: "power2.inOut", immediateRender: true },
         1,
       )
       .add(bounceReveal(wipe.current!), 2); // the same bouncy reveal as the home hero captions
