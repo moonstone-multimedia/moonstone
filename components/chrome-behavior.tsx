@@ -84,19 +84,21 @@ export function ChromeBehavior() {
         }),
       );
     };
+    // a page you came from can stay in the DOM hidden: only a CTA box that is displayed counts
+    const visibleCta = () => Array.from(document.querySelectorAll("[data-cta]")).find((el) => el.getClientRects().length > 0);
     let observer: MutationObserver | undefined;
     if (pill) {
-      const cta = document.querySelector("[data-cta]");
+      const cta = visibleCta();
       if (cta) watchCta(cta);
       else {
         observer = new MutationObserver(() => {
-          const found = document.querySelector("[data-cta]");
+          const found = visibleCta();
           if (!found) return;
           observer?.disconnect();
           watchCta(found);
           ScrollTrigger.refresh();
         });
-        observer.observe(document.body, { childList: true, subtree: true });
+        observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "hidden"] });
       }
     }
 
