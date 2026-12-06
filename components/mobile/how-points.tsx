@@ -17,15 +17,15 @@ export function HowPoints() {
     const nodes = gsap.utils.toArray<HTMLElement>("[data-node]", el);
     const light = (n: HTMLElement, on: boolean) => gsap.to(n, { backgroundColor: on ? "#b31e32" : "#0a0a0a", duration: 0.3 });
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set(fill.current, { scaleY: 1 });
+      gsap.set(fill.current, { clipPath: "inset(0 0 0% 0)" });
       nodes.forEach((n) => light(n, true));
       return;
     }
     const ctx = gsap.context(() => {
       gsap.fromTo(
         fill.current,
-        { scaleY: 0 },
-        { scaleY: 1, ease: "none", scrollTrigger: { trigger: fill.current, start: "top 60%", end: "bottom 60%", scrub: true } },
+        { clipPath: "inset(0 0 100% 0)" },
+        { clipPath: "inset(0 0 0% 0)", ease: "none", scrollTrigger: { trigger: fill.current, start: "top 60%", end: "bottom 60%", scrub: true } },
       );
       nodes.forEach((n) => ScrollTrigger.create({ trigger: n, start: "center 60%", onToggle: (s) => light(n, s.isActive || s.progress === 1) }));
     }, el);
@@ -35,7 +35,7 @@ export function HowPoints() {
   return (
     <section ref={root} aria-label="How we work, in detail" className="relative mx-auto max-w-[640px] px-5 pb-16 md:px-10">
       <div aria-hidden className="absolute bottom-16 left-[42px] top-6 w-1 rounded-full border border-crimson/70 bg-ink md:left-[62px]" />
-      <div ref={fill} aria-hidden className="absolute bottom-16 left-[43px] top-6 w-0.5 origin-top bg-crimson md:left-[63px]" style={{ transform: "scaleY(0)" }} />
+      <div ref={fill} aria-hidden className="absolute bottom-16 left-[43px] top-6 w-0.5 bg-crimson md:left-[63px]" style={{ clipPath: "inset(0 0 100% 0)" }} />
       <ol className="space-y-10">
         {POINTS.map((p, i) => (
           <li key={p.title} className="relative pl-[58px]">
