@@ -180,8 +180,8 @@ form textarea:-webkit-autofill {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(155deg, rgba(60, 150, 255, 0) 15%, rgba(60, 160, 255, 0.6) 100%);
-  opacity: 0.15;
+  background: linear-gradient(to bottom, rgba(40, 110, 190, 0) 30%, rgba(50, 130, 215, 0.55) 100%);
+  opacity: 0;
 }
 @keyframes deck-glow {
   50% {
