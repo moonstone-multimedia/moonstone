@@ -12,6 +12,7 @@ import { unitAt } from "@/lib/lenis";
 gsap.registerPlugin(ScrollTrigger);
 
 const HILL_TOP = 250; // design px the hills sit below the scene top, so the CTA box and its dome rest above the mountain
+const RIDGE = 593; // design px (below the hills' top) where the mountain ridge cuts the sky: the moon half shows when its centre is here
 const SCENE = 900; // design px the scene's width stands for; 1024 high like the desktop hills
 const u = (n: number) => `calc(var(--u) * ${n})`;
 
@@ -29,14 +30,14 @@ export function MoonMobile() {
     const sc = scene.current!;
     const [b, fr, bx] = [ball.current, front.current, box.current];
     const k = unitAt(sc);
-    // the ball starts half behind the mountain ridge, so it rises from the hill
-    const place = () => gsap.set(ball.current, { xPercent: -50, yPercent: -50, left: "50%", top: (650 + HILL_TOP) * k, width: 230.675 * k, height: 230.675 * k });
+    // the ball starts fully hidden behind the ridge, slides up to half out, waits, then grows from there
+    const place = () => gsap.set(ball.current, { xPercent: -50, yPercent: -50, left: "50%", top: (RIDGE + 125 + HILL_TOP) * k, width: 230.675 * k, height: 230.675 * k });
     place();
-    // the dome is a true circle centred on the CTA box and just big enough to hold it (it may run past the screen edges, never cut by the scene)
+    // the dome keeps the ball's centre on the ridge and grows until it holds the whole CTA box (it may run past the screen edges, never cut by the scene)
     const dome = () => {
       const w = wrap.current!;
-      const cy = w.offsetTop + w.offsetHeight / 2;
-      return { cy, d: 2 * (Math.hypot(w.offsetWidth / 2, w.offsetHeight / 2) + 70) };
+      const cy = (RIDGE - 75 + HILL_TOP) * k; // a little above the ridge: more than half the moon shows
+      return { cy, d: 2 * (Math.hypot(w.offsetWidth / 2, cy - w.offsetTop) + 40) };
     };
     const final = () => {
       const { cy, d } = dome();
@@ -75,10 +76,10 @@ export function MoonMobile() {
           const { cy, d } = dome();
           gsap
             .timeline()
-            .to(ball.current, { top: cy, duration: 0.7, ease: "power2.out" }, 0)
-            .to(ball.current, { width: d, height: d, backgroundColor: "#fff", backdropFilter: "blur(0px)", duration: 0.9, ease: "power2.inOut" }, 0.1)
-            .to(front.current, { opacity: 1, duration: 0.3 }, 0.7)
-            .to(box.current, { width: "105%", duration: 0.35, ease: "power2.out" }, 1)
+            .to(ball.current, { top: cy, duration: 0.6, ease: "power2.out" }, 0) // half out of the hill, then it waits
+            .to(ball.current, { width: d, height: d, backgroundColor: "#fff", backdropFilter: "blur(0px)", duration: 0.9, ease: "power2.inOut" }, 1)
+            .to(front.current, { opacity: 1, duration: 0.3 }, 1.4)
+            .to(box.current, { width: "105%", duration: 0.35, ease: "power2.out" }, 1.9)
             .to(box.current, { width: "100%", duration: 0.15, ease: "sine.out" });
         },
       }),
@@ -102,7 +103,7 @@ export function MoonMobile() {
 
       <div ref={scene} className="relative" style={{ "--u": `calc(min(100vw, 640px) / ${SCENE})`, height: `calc(var(--u) * ${HILL_TOP + 500} + 80px)`, marginTop: -60 } as React.CSSProperties}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/hills-1.jpg" alt="" className="absolute max-w-none" style={{ left: `calc(50% - ${u(770)})`, top: u(HILL_TOP), width: u(1539.849), height: u(1024) }} />
+        <img src="/img/hills-1.jpg" alt="" className="absolute max-w-none" style={{ left: `calc(50% - ${u(770)})`, top: u(HILL_TOP), width: u(1539.849), height: u(1024), maskImage: `linear-gradient(to bottom, transparent 0, #000 ${u(170)})` }} />
         <div
           ref={ball}
           aria-hidden
