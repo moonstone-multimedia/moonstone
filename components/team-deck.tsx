@@ -4,7 +4,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { getLenis, u, unit } from "@/lib/lenis";
+import { DESKTOP, getLenis, u, unit } from "@/lib/lenis";
 import { TEAM } from "@/lib/team";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -85,7 +85,7 @@ export function TeamDeck() {
   const mode = useSyncExternalStore(subscribe, getMode, () => "still" as Mode);
 
   useEffect(() => {
-    if (mode === "still") return;
+    if (mode === "still" || innerWidth < DESKTOP) return;
     const el = wrap.current!;
     const inner = fit.current!;
     const cards = gsap.utils.toArray<HTMLElement>("[data-card]", el);

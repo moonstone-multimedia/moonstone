@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { u, unit } from "@/lib/lenis";
+import { DESKTOP, u, unit } from "@/lib/lenis";
 import { ITEMS } from "@/lib/about-items";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,7 +30,7 @@ export function AboutIntent({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState<string | null>(null);
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || innerWidth < DESKTOP) return; // phones and tablets have their own static layout
     // the page below moves down by the pin length (CSS var in design px, as the team deck does)
     const root = document.documentElement;
     root.style.setProperty("--intent-extra", String(LOCK));

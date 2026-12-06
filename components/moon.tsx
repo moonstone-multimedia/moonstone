@@ -7,7 +7,7 @@ import { Cards } from "@/components/cards";
 import Image from "next/image";
 import Link from "next/link";
 import { CTA_H, CTA_HOVER } from "@/lib/cta";
-import { getLenis, u, unit } from "@/lib/lenis";
+import { DESKTOP, getLenis, u, unit } from "@/lib/lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,6 +31,7 @@ export function Moon() {
   const box = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
+    if (innerWidth < DESKTOP) return; // phones and tablets have their own static layout
     const el = root.current!;
     const k = () => unit();
     // end state of the ball and the front mountain
