@@ -9,7 +9,7 @@ export type Crop = { w: number; h: number; l: number; t: number };
 
 export type Block =
   | { t: "img"; src: string; x: number; y: number; w: number; h: number; crop?: Crop }
-  | { t: "text"; x: number; y: number; w: number; text?: string; heading?: boolean }
+  | { t: "text"; x: number; y: number; w: number; text?: string; heading?: boolean; only?: string }
   | { t: "link"; x: number; y: number; href: string };
 
 export type Project = {
@@ -35,7 +35,7 @@ const layout: Block[] = [
   { t: "img", src: "/img/projects/p8.webp", x: 717.3, y: 2093.73, w: 214.09, h: 321.81 },
   { t: "img", src: "/img/projects/p7.webp", x: 941.6, y: 2093.73, w: 214.09, h: 321.81 },
   { t: "img", src: "/img/projects/p6.webp", x: 1165.9, y: 2093.73, w: 214.09, h: 321.81 },
-  { t: "text", x: 494.69, y: 2524.65, w: 300, text: "Zeiss Anniversary", heading: true },
+  { t: "text", x: 494.69, y: 2524.65, w: 300, text: "Zeiss Anniversary", heading: true, only: "zeiss-vision-center" },
   { t: "text", x: 494.69, y: 2588.65, w: 885.31 },
   { t: "img", src: "/img/projects/video.webp", x: 495, y: 2771.65, w: 885, h: 663.45, crop: { w: 119.7, h: 103.21, l: -9.85, t: -3.16 } },
   { t: "link", x: 495, y: 3455, href: "https://drive.google.com/file/d/1auvL1gOo_bwRiY_bfjHDnY7LQQY8gsBg/view?usp=sharing" },
@@ -65,7 +65,7 @@ export const PROJECTS: Project[] = [
     slug: "disha-eye-hospitals",
     name: "Disha Eye Hospitals",
     subtitle: "Voice of Sight - Documentary",
-    logo: { ...disha, w: 300, h: 58.37 },
+    logo: { src: "/img/projects/disha-eye-logo.svg", w: 149.66, h: 79.81 },
     cta: 3736.43,
     blocks: layout,
   },
@@ -81,7 +81,7 @@ export const PROJECTS: Project[] = [
     slug: "disha-optix-madhyamgram",
     name: "Disha Optix Madhyamgram",
     subtitle: "Social Media Marketing",
-    logo: { ...disha, w: 300, h: 58.37 },
+    logo: { src: "/img/projects/disha-eye-logo.svg", w: 149.66, h: 79.81 },
     cta: 3736.43,
     blocks: layout,
   },

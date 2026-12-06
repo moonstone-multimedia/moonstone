@@ -56,7 +56,7 @@ export function ProjectPage({ project }: { project: Project }) {
         {project.subtitle}
       </h1>
 
-      {project.blocks.map((b, i) =>
+      {project.blocks.filter((b) => b.t !== "text" || !b.only || b.only === project.slug).map((b, i) =>
         b.t === "img" ? (
           <div key={i} data-rise className="absolute overflow-hidden" style={{ left: u(b.x), top: u(b.y), width: u(b.w), height: u(b.h), borderRadius: u(4) }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
