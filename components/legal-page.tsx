@@ -73,22 +73,22 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
 
   return (
     <main ref={root} className="relative bg-white text-black" style={{ overflowX: "clip" }}>
-      <div aria-hidden className="absolute inset-x-0 top-0" style={{ height: u(1018.4), backgroundImage: duskOnWhite }} />
+      <div aria-hidden className="absolute inset-x-0 top-0 max-lg:hidden" style={{ height: u(1018.4), backgroundImage: duskOnWhite }} />
 
-      <header className="relative text-center text-white" style={{ paddingTop: u(267) }}>
-        <h1 data-in style={{ fontSize: u(60), lineHeight: u(43), height: u(43) }}>
+      <header className="relative text-center text-white max-lg:bg-[linear-gradient(to_bottom,#0a0a0a_0%,#0c3046_35%,#024064_75%,#0f4c75_100%)] max-lg:px-5 max-lg:pb-10 max-lg:pt-[104px]! md:max-lg:px-10" style={{ paddingTop: u(267) }}>
+        <h1 data-in className="max-lg:h-auto! max-lg:text-[32px]! max-lg:leading-10! md:max-lg:text-5xl!" style={{ fontSize: u(60), lineHeight: u(43), height: u(43) }}>
           {doc.title}
         </h1>
-        <p data-in className="mx-auto" style={{ marginTop: u(51), width: u(doc.introWidth), fontSize: u(16), lineHeight: u(27) }}>
+        <p data-in className="mx-auto max-lg:mt-6! max-lg:w-full! max-lg:max-w-[640px] max-lg:text-sm! max-lg:leading-6!" style={{ marginTop: u(51), width: u(doc.introWidth), fontSize: u(16), lineHeight: u(27) }}>
           {doc.intro}
         </p>
-        <p data-in style={{ marginTop: u(30), fontSize: u(16), lineHeight: u(27) }}>
+        <p data-in className="max-lg:mt-4! max-lg:text-sm!" style={{ marginTop: u(30), fontSize: u(16), lineHeight: u(27) }}>
           {doc.effective}
         </p>
       </header>
 
-      <div className="relative flex" style={{ marginTop: u(119), paddingLeft: u(90) }}>
-        <nav aria-label={`${doc.title} sections`} className="shrink-0 self-start" style={{ width: u(353), position: "sticky", top: u(STICKY_TOP) }}>
+      <div className="relative flex max-lg:mt-10! max-lg:px-5! md:max-lg:px-10!" style={{ marginTop: u(119), paddingLeft: u(90) }}>
+        <nav aria-label={`${doc.title} sections`} className="shrink-0 self-start max-lg:hidden" style={{ width: u(353), position: "sticky", top: u(STICKY_TOP) }}>
           <ul
             className="flex flex-col"
             // 20 design px gap; it squeezes (never the 54px pill height) on short windows so more of the list stays on screen
@@ -117,10 +117,10 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           </ul>
         </nav>
 
-        <div style={{ marginLeft: u(100), width: u(807) }}>
+        <div className="max-lg:mx-auto max-lg:ml-0! max-lg:w-full! max-lg:max-w-[720px]" style={{ marginLeft: u(100), width: u(807) }}>
           {doc.sections.map(({ id, title, body }) => (
             <section key={id} id={id} style={{ marginBottom: u(27) }}>
-              <h2 style={{ fontSize: u(30), lineHeight: 1.5 }}>{title}</h2>
+              <h2 className="max-lg:mt-6 max-lg:text-[22px]!" style={{ fontSize: u(30), lineHeight: 1.5 }}>{title}</h2>
               {body.map((p) => (
                 <p key={p} style={{ fontSize: u(16), lineHeight: 1.5 }}>
                   {p}
@@ -144,7 +144,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
         </div>
       </div>
 
-      <div className="relative" style={{ marginTop: u(82), height: u(ctaEnd(0)) }}>
+      <div className="relative max-lg:mt-10! max-lg:h-auto!" style={{ marginTop: u(82), height: u(ctaEnd(0)) }}>
         <AboutCta top={0} />
       </div>
     </main>
