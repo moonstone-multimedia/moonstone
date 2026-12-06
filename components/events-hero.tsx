@@ -3,7 +3,7 @@
 import { LoopVideo } from "@/components/loop-video";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { u, unit } from "@/lib/lenis";
+import { u, unitAt } from "@/lib/lenis";
 
 // Figma "Frame 19" (1024 high in the design, here the height of the screen, with the text kept at the bottom): the photo, the caption and EVENTS. The letters drop into a clipped box from above (smart animate, 1.02s), all landing together.
 const LETTERS: [string, number, number][] = [["E", 0, 223], ["V", 222.68, 217], ["E", 439.68, 223], ["N", 661.68, 270], ["T", 931.68, 195], ["S", 1126.68, 253]];
@@ -14,12 +14,13 @@ export function EventsHero() {
 
   useEffect(() => {
     const letters = gsap.utils.toArray<HTMLElement>("[data-letter]", box.current);
+    const k = unitAt(box.current!);
     // Helvetica Bold is narrower than the extended face in Figma: stretch each letter to the width it has there
-    letters.forEach((l, i) => gsap.set(l, { scaleX: LETTERS[i][2] / (l.offsetWidth / unit()), transformOrigin: "0 0" }));
+    letters.forEach((l, i) => gsap.set(l, { scaleX: LETTERS[i][2] / (l.offsetWidth / k), transformOrigin: "0 0" }));
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const tween = gsap.fromTo(
       letters,
-      { y: (i) => (-212 * (i + 1) - TOP) * unit() },
+      { y: (i) => (-212 * (i + 1) - TOP) * k },
       { y: 0, duration: 1.022, delay: 0.001, ease: "power2.inOut", immediateRender: true },
     );
     return () => void tween.kill();
@@ -29,7 +30,7 @@ export function EventsHero() {
     <section data-hero className="relative overflow-hidden bg-ink text-white" style={{ height: "100svh" }}>
       <LoopVideo name="hero" priority className="absolute inset-0 size-full max-w-none object-cover" />
       <h1 className="sr-only">Events & IP</h1>
-      <p className="absolute whitespace-nowrap" style={{ left: u(53.57), bottom: u(288.33), fontSize: u(24), lineHeight: u(40) }}>
+      <p className="absolute whitespace-nowrap" style={{ left: "max(" + u(53.57) + ", 20px)", bottom: `max(${u(288.33)}, calc(${u(274.57)} + 10px))`, fontSize: `max(${u(24)}, 13px)`, lineHeight: `max(${u(40)}, 18px)` }}>
         Where creative concepts turn into cultural experiences.
       </p>
       <div

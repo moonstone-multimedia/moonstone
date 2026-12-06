@@ -4,7 +4,7 @@ import { LoopVideo } from "@/components/loop-video";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { bounceReveal } from "@/lib/reveal";
-import { u, unit } from "@/lib/lenis";
+import { u, unitAt } from "@/lib/lenis";
 
 // Figma "moonstoned-header" + "moonstoned-header-text" (1440 x 1024 stage, centred on the screen).
 // 1s after load the red asterisk grows (smart animate "Gentle", 2.555s) until it fills the screen; at 2s "Built by multi hatters." reveals with the hero's bounce.
@@ -16,7 +16,7 @@ export function MoonstonedHeader() {
   const wipe = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const k = unit();
+    const k = unitAt(wipe.current!);
     gsap.set(wipe.current, { width: 0 });
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       gsap.set(star.current, { scale: 1, x: 0, y: 0 });
@@ -38,7 +38,7 @@ export function MoonstonedHeader() {
   return (
     <section data-hero className="relative h-svh overflow-hidden bg-white">
       <LoopVideo name="hero" priority className="absolute inset-0 size-full max-w-none object-cover" />
-      <div className="absolute left-0 top-1/2 -translate-y-1/2" style={{ width: u(1440), height: u(1024) }}>
+      <div className="absolute top-1/2 -translate-y-1/2 max-lg:left-1/2 max-lg:-translate-x-1/2 lg:left-0" style={{ width: u(1440), height: u(1024) }}>
         <h1 className="sr-only">Moonstone*d</h1>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/img/moonstoned/wordmark.svg" alt="" className="absolute mix-blend-difference" style={{ left: u(299.95), top: u(494.3), width: u(745.702), height: u(77.9179) }} />

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { bounceErase, bounceReveal } from "@/lib/reveal";
-import { u } from "@/lib/lenis";
+import { u, unitAt } from "@/lib/lenis";
 
 const PHRASES: [string, string?][] = [
   ["Built on music."],
@@ -21,6 +21,7 @@ const Phrase = ({ p }: { p: [string, string?] }) => (
 /** Figma "about-header-text": a white box wipes open over the photo with one phrase, bounces shut, and the next follows, forever. */
 export function AboutCaption() {
   const boxes = useRef<HTMLDivElement[]>([]);
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const els = boxes.current;
@@ -30,13 +31,14 @@ export function AboutCaption() {
     }
     gsap.set(els, { width: 0 });
     const [one, two, three] = els;
+    const k = unitAt(root.current!);
     const tl = gsap.timeline({ repeat: -1, delay: 0.5 });
     // 1) "Built on music." wipes in and erases
-    tl.add(bounceReveal(one)).add(bounceErase(one), "+=1.6").to({}, { duration: 0.2 });
+    tl.add(bounceReveal(one)).add(bounceErase(one, k), "+=1.6").to({}, { duration: 0.2 });
     // 2) "Driven by culture." wipes in and erases; after a 1s gap "Open to possibility." wipes in with the same bounce
-    tl.add(bounceReveal(two)).add(bounceErase(two), "+=1.6");
+    tl.add(bounceReveal(two)).add(bounceErase(two, k), "+=1.6");
     // 3) the same for "Open to possibility."
-    tl.add(bounceReveal(three), "+=1").add(bounceErase(three), "+=1.6").to({}, { duration: 0.2 });
+    tl.add(bounceReveal(three), "+=1").add(bounceErase(three, k), "+=1.6").to({}, { duration: 0.2 });
     return () => {
       tl.kill();
     };
@@ -44,7 +46,7 @@ export function AboutCaption() {
 
   return (
     // centred on the first screen, each phrase box centred on its own width
-    <div className="absolute inset-x-0 -translate-y-1/2" style={{ top: "50svh", height: u(80) }}>
+    <div ref={root} className="absolute inset-x-0 -translate-y-1/2" style={{ top: "50svh", height: u(80) }}>
       {PHRASES.map((text, i) => (
         <div key={text[0]} className="absolute left-1/2 top-0 inline-block -translate-x-1/2" style={{ height: u(79.5) }}>
           <span className="invisible block whitespace-nowrap" style={{ padding: `0 ${u(13.5)}`, fontSize: u(60) }}>

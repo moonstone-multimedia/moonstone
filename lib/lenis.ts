@@ -17,6 +17,15 @@ export const u = (n: number) => `calc(var(--u) * ${n})`;
 export const visibleHero = () => Array.from(document.querySelectorAll("[data-hero]")).find((el) => el.getClientRects().length > 0) ?? null;
 
 /** Current px value of one design px. */
+/** Design px to screen px as `el` sees it (its own --u, so a section scaled to fit the phone is measured right). */
+export const unitAt = (el: Element) => {
+  const probe = document.createElement("div");
+  probe.style.cssText = "position:absolute;visibility:hidden;width:calc(var(--u) * 1000)";
+  el.appendChild(probe);
+  const k = probe.getBoundingClientRect().width / 1000;
+  probe.remove();
+  return k;
+};
 export const unit = () => (window.innerWidth >= DESKTOP ? window.innerWidth / 1440 : 1);
 
 /** The splash sets this when it finishes (or is skipped) so intros can start. */

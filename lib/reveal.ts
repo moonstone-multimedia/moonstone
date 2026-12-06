@@ -14,12 +14,12 @@ export const bounceReveal = (el: HTMLElement, over = 112) =>
     .to(el, { width: "100%", duration: 0.3, ease: "sine.out" });
 
 /** Erase: the box sweeps left down to a thin line, springs out to the right, back to a line, out a little less, then vanishes. The springs are fixed widths (design px), not a share of the phrase. */
-export const bounceErase = (el: HTMLElement) =>
+export const bounceErase = (el: HTMLElement, k = unit()) =>
   gsap
     .timeline()
     .call(ink, [el, true]) // the box empties first: no text while it shrinks
     .to(el, { width: "1%", duration: 0.45, ease: "power2.inOut" })
-    .to(el, { width: () => 52 * unit(), duration: 0.22, ease: "power2.out" })
+    .to(el, { width: () => 52 * k, duration: 0.22, ease: "power2.out" })
     .to(el, { width: "1%", duration: 0.22, ease: "power2.in" })
-    .to(el, { width: () => 30 * unit(), duration: 0.18, ease: "power2.out" })
+    .to(el, { width: () => 30 * k, duration: 0.18, ease: "power2.out" })
     .to(el, { width: 0, duration: 0.22, ease: "power2.in" });

@@ -1,31 +1,15 @@
 import { AboutCta } from "@/components/about-cta";
 import { FolderScroller } from "@/components/mobile/folder-scroller";
-import { LoopVideo } from "@/components/loop-video";
+import { MoonstonedHeader } from "@/components/moonstoned-header";
 import { SERVICES } from "@/lib/moonstoned";
 
 /** Moonstone*d for phones and tablets: the hero with the wordmark, the intro, the project folders, the services and the CTA. */
 export function MoonstonedMobile() {
-  // the wordmark is laid out in the desktop design px; this scale makes its 840 design px fill the screen width less the margins
-  const scale = { "--u": "calc((min(100vw, 640px) - 40px) / 840)" } as React.CSSProperties;
   return (
     <div className="bg-white text-black lg:hidden">
-      <section data-hero className="relative h-svh overflow-hidden bg-ink">
-        <LoopVideo name="hero" priority className="absolute inset-0 size-full object-cover" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center" style={scale}>
-          <div className="relative" style={{ width: "calc(var(--u) * 840)", height: "calc(var(--u) * 100)" }}>
-            <h1 className="sr-only">Moonstone*d</h1>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/moonstoned/wordmark.svg" alt="" className="absolute mix-blend-difference" style={{ left: 0, top: "calc(var(--u) * 12)", width: "calc(var(--u) * 745.7)", height: "calc(var(--u) * 77.9)" }} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/moonstoned/d.svg" alt="" className="absolute mix-blend-difference" style={{ left: "calc(var(--u) * 768.85)", top: 0, width: "calc(var(--u) * 71.3)", height: "calc(var(--u) * 87.8)" }} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/moonstoned/asterisk-small.svg" alt="" className="absolute" style={{ left: "calc(var(--u) * 732)", top: "calc(var(--u) * -30)", width: "calc(var(--u) * 52)", height: "calc(var(--u) * 49.6)" }} />
-          </div>
-          <p className="mt-3 text-center text-xl font-light text-white md:text-[28px]">
-            Built by <em className="text-crimson">multi hatters.</em>
-          </p>
-        </div>
-      </section>
+      <div style={{ "--u": "calc((min(100vw, 640px) - 40px) / 840)" } as React.CSSProperties}>
+        <MoonstonedHeader />
+      </div>
 
       <section className="px-5 py-8 md:px-10">
         <p className="max-w-[520px] text-sm font-light md:text-base">Moonstone*d is the marketing arm of Moonstone Multimedia.</p>
