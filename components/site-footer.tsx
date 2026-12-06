@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -45,6 +45,7 @@ export function SiteFooter() {
   // easter egg: five quick clicks on the mascot open the hidden /meow page
   const taps = useRef<number[]>([]);
   const tap = () => {
+    if (matchMedia("(max-width: 1023px)").matches) blink();
     const now = Date.now();
     taps.current = [...taps.current.filter((t) => now - t < 2000), now];
     if (taps.current.length >= 5) {
@@ -52,6 +53,16 @@ export function SiteFooter() {
       router.push("/meow");
     }
   };
+  // phones and tablets have no hover: the mascot blinks by itself every 3 seconds, and on every tap
+  const blink = () => {
+    setWink(true);
+    setTimeout(() => setWink(false), 250);
+  };
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(max-width: 1023px)").matches) return;
+    const id = setInterval(blink, 3000);
+    return () => clearInterval(id);
+  }, []);
   const grid = useRef<HTMLDivElement>(null);
   const lit = useRef<Element | null>(null);
 
