@@ -38,7 +38,7 @@ const layout: Block[] = [
   { t: "text", x: 494.69, y: 2524.65, w: 300, text: "Zeiss Anniversary", heading: true },
   { t: "text", x: 494.69, y: 2588.65, w: 885.31 },
   { t: "img", src: "/img/projects/video.webp", x: 495, y: 2771.65, w: 885, h: 663.45, crop: { w: 119.7, h: 103.21, l: -9.85, t: -3.16 } },
-  { t: "link", x: 495, y: 3455, href: "#" },
+  { t: "link", x: 495, y: 3455, href: "https://drive.google.com/file/d/1auvL1gOo_bwRiY_bfjHDnY7LQQY8gsBg/view?usp=sharing" },
 ];
 
 const disha = { src: "/img/projects/disha-logo.webp", w: 419.23, h: 81.57 };
