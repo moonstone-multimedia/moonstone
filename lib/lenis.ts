@@ -13,6 +13,9 @@ export const DESKTOP = 1024;
 /** Design px (1440 wide comp) -> CSS length. */
 export const u = (n: number) => `calc(var(--u) * ${n})`;
 
+/** The hero that is on screen: the desktop and the phone version of a page can both be in the DOM, one hidden. */
+export const visibleHero = () => Array.from(document.querySelectorAll("[data-hero]")).find((el) => el.getClientRects().length > 0) ?? null;
+
 /** Current px value of one design px. */
 export const unit = () => (window.innerWidth >= DESKTOP ? window.innerWidth / 1440 : 1);
 

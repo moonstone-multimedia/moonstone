@@ -77,6 +77,18 @@ html:has(#preloader) {
   overflow: hidden;
 }
 
+/* phone/tablet stat line on the home page: moves left by one set, then repeats */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee > div {
+    animation: marquee 28s linear infinite;
+  }
+}
+
 /* Lenis */
 html.lenis,
 html.lenis body {

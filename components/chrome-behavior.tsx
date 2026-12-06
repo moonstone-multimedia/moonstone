@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CTA_H } from "@/lib/cta";
-import { unit } from "@/lib/lenis";
+import { unit, visibleHero } from "@/lib/lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,7 +24,7 @@ export function ChromeBehavior() {
     const nav = gsap.utils.toArray<HTMLElement>("[data-nav]");
     const pill = document.querySelector<HTMLElement>("[data-pill]");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const hero = document.querySelector("[data-hero]");
+    const hero = visibleHero();
     const footer = document.querySelector("footer");
 
     let enabled = !hero;

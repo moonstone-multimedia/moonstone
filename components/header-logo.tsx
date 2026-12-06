@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { DESKTOP, u, unit } from "@/lib/lenis";
+import { DESKTOP, u, unit, visibleHero } from "@/lib/lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,7 +35,7 @@ export function HeaderLogo() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     // the navbar auto-hide waits for data-flip="word": the wordmark is showing and the slide has finished
     const mark = (v: string) => (root.current!.dataset.flip = v);
-    const hero = document.querySelector("[data-hero]");
+    const hero = visibleHero();
     if (!hero) {
       mark("word");
       gsap.set(a, { opacity: 0 });
