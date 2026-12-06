@@ -172,14 +172,24 @@ form textarea:-webkit-autofill {
   }
 }
 
-/* phone and tablet team deck: a soft blue glow breathes round the cards so people see they can be tapped */
+/* team cards: the blue gradient in the glass keeps changing brightness, so people see the cards can be tapped (desktop and phones) */
+.deck-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(110, 190, 255, 0.5), rgba(20, 100, 200, 0.55));
+  opacity: 0.35;
+}
 @keyframes deck-glow {
   50% {
-    box-shadow: 0 0 34px 6px rgba(120, 190, 255, 0.55), inset 0 0 28px rgba(120, 190, 255, 0.28);
+    opacity: 1;
   }
 }
-@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  .deck-glow {
-    animation: deck-glow 2.6s ease-in-out infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .deck-glow::after {
+    animation: deck-glow 2.4s ease-in-out infinite;
   }
 }
