@@ -99,7 +99,7 @@ export function MoonMobile() {
         <Cards fixed />
       </div>
 
-      <div ref={scene} className="relative" style={{ "--u": `calc(min(100vw, 640px) / ${SCENE})`, height: u(1024 + HILL_TOP), marginTop: -60 } as React.CSSProperties}>
+      <div ref={scene} className="relative" style={{ "--u": `calc(min(100vw, 640px) / ${SCENE})`, height: `calc(var(--u) * ${HILL_TOP + 500} + 80px)`, marginTop: -60 } as React.CSSProperties}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/img/hills-1.jpg" alt="" className="absolute max-w-none" style={{ left: `calc(50% - ${u(770)})`, top: u(HILL_TOP), width: u(1539.849), height: u(1024) }} />
         <div
