@@ -7,11 +7,14 @@ export const setLenis = (l: Lenis | null) => {
 };
 export const getLenis = () => instance;
 
+/** Width from which the 1440 desktop layouts apply; below it the phone/tablet layouts do. */
+export const DESKTOP = 1024;
+
 /** Design px (1440 wide comp) -> CSS length. */
 export const u = (n: number) => `calc(var(--u) * ${n})`;
 
 /** Current px value of one design px. */
-export const unit = () => window.innerWidth / 1440;
+export const unit = () => (window.innerWidth >= DESKTOP ? window.innerWidth / 1440 : 1);
 
 /** The splash sets this when it finishes (or is skipped) so intros can start. */
 export const READY_EVENT = "moonstone:ready";

@@ -26,9 +26,14 @@ export function AboutCta({ top = 2796 }: { top?: number }) {
   };
 
   return (
+    <>
+      {/* phone and tablet: a plain full-width block, as in the mobile frames */}
+      <Link data-cta href="/contact" className="relative block bg-white py-[42px] text-center text-[28px] leading-[30px] text-black md:text-[36px] md:leading-[40px] lg:hidden">
+        Let’s <em className="font-medium text-crimson">build</em> something.
+      </Link>
     <div
       data-cta
-      className="absolute"
+      className="absolute max-lg:hidden"
       style={{ left: u(60), top: u(top), width: u(1320), height: u(342.04) }}
       onPointerEnter={show}
       onPointerDown={show}
@@ -41,5 +46,6 @@ export function AboutCta({ top = 2796 }: { top?: number }) {
         </div>
       </Link>
     </div>
+    </>
   );
 }

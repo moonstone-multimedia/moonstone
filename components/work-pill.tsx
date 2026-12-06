@@ -12,7 +12,7 @@ export function WorkPill() {
     <Link
       href="/contact"
       data-pill
-      className={`${GLASS} transition-colors duration-300 ease-linear hover:bg-black/10`}
+      className={`${GLASS} transition-colors duration-300 ease-linear hover:bg-black/10 max-lg:bottom-5! max-lg:left-5! max-lg:h-11! max-lg:w-[190px]! max-lg:rounded-full! max-lg:p-0! max-lg:text-[13px]!`}
       style={{
         left: u(50),
         bottom: u(50),

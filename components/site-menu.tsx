@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { GLASS } from "@/components/glass-filters";
-import { unit, u } from "@/lib/lenis";
+import { DESKTOP, unit, u } from "@/lib/lenis";
 import { LEGAL, PAGES, SOCIAL } from "@/lib/links";
 
 type Phase = "closed" | "bar" | "open";
@@ -13,6 +13,9 @@ type Phase = "closed" | "bar" | "open";
 const SIZE: Record<Phase, [number, number]> = { closed: [40, 40], bar: [200, 40], open: [200, 271] };
 const LENS: Record<Phase, string> = { closed: "lens-dot", bar: "lens-bar", open: "lens-panel" };
 const BAR_W = 161.949;
+
+// below the desktop width the menu is a little larger than the design px so it is easy to tap
+const mk = () => (innerWidth < DESKTOP ? 1.15 : unit());
 
 const textBox = { textBox: "trim-both cap alphabetic" } as React.CSSProperties;
 
@@ -47,7 +50,7 @@ export function SiteMenu() {
   const go = (next: Phase, dur: number, ease = "power1.out") => {
     cur.current = next;
     setPhase(next);
-    const k = unit();
+    const k = mk();
     const [w, h] = SIZE[next];
     const d = still.current ? 0 : dur;
     gsap.to(box.current, { width: w * k, height: h * k, duration: d, ease, overwrite: "auto" });
@@ -72,8 +75,8 @@ export function SiteMenu() {
     const away = (e: PointerEvent) => cur.current !== "closed" && !box.current!.contains(e.target as Node) && close();
     const resize = () => {
       const [w, h] = SIZE[cur.current];
-      gsap.set(box.current, { width: w * unit(), height: h * unit() });
-      gsap.set(bars.current, { width: (cur.current === "closed" ? 3 : BAR_W) * unit() });
+      gsap.set(box.current, { width: w * mk(), height: h * mk() });
+      gsap.set(bars.current, { width: (cur.current === "closed" ? 3 : BAR_W) * mk() });
     };
     addEventListener("keydown", esc);
     addEventListener("pointerdown", away);
@@ -101,7 +104,7 @@ export function SiteMenu() {
       ref={box}
       data-nav
       data-open={phase !== "closed" ? "" : undefined}
-      className={`${GLASS} !block overflow-hidden`}
+      className={`${GLASS} !block overflow-hidden max-lg:[--u:1.15px] max-lg:top-4! max-lg:right-5!`}
       style={{
         top: u(30),
         right: u(30),

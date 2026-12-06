@@ -14,7 +14,7 @@ export function SiteHeader() {
       <ChromeBehavior />
       <header
         data-nav
-        className="fixed inset-x-0 top-0 z-50 flex items-start justify-between pointer-events-none mix-blend-difference"
+        className="fixed inset-x-0 top-0 z-50 flex items-start justify-between pointer-events-none mix-blend-difference max-lg:px-5! max-lg:py-[17px]!"
         style={{ padding: u(30) }}
       >
         <Link href="/" aria-label="Moonstone home" className="pointer-events-auto">

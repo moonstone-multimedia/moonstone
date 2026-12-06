@@ -21,6 +21,12 @@ const LINKS: [string, number, number, boolean][] = [
   ["CONTACT", 1410, 365.3, true],
 ];
 
+const MOBILE_COLS = [
+  ['Privacy Policy', 'Terms of Services', 'FAQ'],
+  ['Instagram', 'Youtube', 'Linkedin'],
+  ['ABOUT', 'HOW WE WORK', 'SERVICES', 'CONTACT'],
+];
+
 // [sigma, opaque until %, transparent from %] of the wordmark image height; sigma s sits s/25 * 208px below the group top
 const BLUR_LEVELS = [
   [25, 0, 0],
@@ -72,7 +78,7 @@ export function SiteFooter() {
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden bg-ink text-white"
+      className="relative overflow-hidden bg-ink text-white max-lg:h-auto! max-lg:[--u:calc(min(100vw,640px)/1250)]"
       style={{ height: u(556) }}
       onPointerMove={light}
       onPointerLeave={unlight}
@@ -92,7 +98,7 @@ export function SiteFooter() {
       </div>
 
       <div
-        className="pointer-events-none absolute"
+        className="pointer-events-none absolute max-lg:left-[-8%]! max-lg:h-[calc(116vw*0.1055)]! max-lg:w-[116%]!"
         style={{
           left: u(-27.81),
           top: 0,
@@ -134,7 +140,7 @@ export function SiteFooter() {
       </div>
 
       <div
-        className="absolute"
+        className="absolute max-lg:left-1/2! max-lg:-translate-x-1/2"
         onClick={tap}
         onPointerEnter={() => setWink(true)}
         onPointerLeave={() => setWink(false)}
@@ -165,7 +171,7 @@ export function SiteFooter() {
       </div>
 
       {LINKS.map(([label, x, y, right]) => {
-        const cls = "absolute whitespace-nowrap transition-colors duration-200 hover:text-crimson";
+        const cls = "absolute whitespace-nowrap transition-colors duration-200 hover:text-crimson max-lg:hidden";
         const style = {
           top: u(y),
           ...(right ? { right: u(1440 - x) } : { left: u(x) }),
@@ -183,8 +189,32 @@ export function SiteFooter() {
         );
       })}
 
+      {/* phone and tablet: the links sit in three columns under the mascot */}
+      <div className="relative z-10 px-5 pb-6 text-sm lg:hidden" style={{ marginTop: "calc(var(--u) * 650 + 20px)" }}>
+        <div className="grid grid-cols-3 gap-x-4">
+          {MOBILE_COLS.map((col, i) => (
+            <ul key={i}>
+              {col.map((label) => (
+                <li key={label}>
+                  {SOCIAL[label] ? (
+                    <a href={SOCIAL[label]} target="_blank" rel="noopener noreferrer" className="block py-2 leading-5 transition-colors hover:text-crimson">
+                      {label}
+                    </a>
+                  ) : (
+                    <Link href={ROUTES[label]} className="block py-2 leading-5 transition-colors hover:text-crimson">
+                      {label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+        <p className="mt-6 text-[10px] opacity-80">©2026MoonstoneMultimediaLLP. All rights reserved</p>
+      </div>
+
       <p
-        className="pointer-events-none absolute whitespace-nowrap text-right mix-blend-difference"
+        className="pointer-events-none absolute whitespace-nowrap text-right mix-blend-difference max-lg:hidden"
         style={{ right: u(30), top: u(516), fontSize: u(8) }}
       >
         ©2026MoonstoneMultimediaLLP. All rights reserved

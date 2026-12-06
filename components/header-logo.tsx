@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { u, unit } from "@/lib/lenis";
+import { DESKTOP, u, unit } from "@/lib/lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,6 +12,10 @@ gsap.registerPlugin(ScrollTrigger);
 const HERO_PATHS = ["/", "/about", "/events", "/moonstoned"];
 const LOGO = { w: 98.33, h: 70 };
 const WORD = { w: 230, h: 230 * (235 / 1230) };
+// below the desktop width the mark is half size, with the header padding of the phone layout (20 left, 17 top)
+const small = () => innerWidth < DESKTOP;
+const k1 = () => (small() ? 0.5 : unit());
+const pad = () => (small() ? { x: 20, y: 17 } : { x: 30 * unit(), y: 30 * unit() });
 
 /**
  * The header mark. On a page with a photo hero (`[data-hero]`) it is the wave logo, fixed at the top left. Just before the hero ends
@@ -47,8 +51,9 @@ export function HeaderLogo() {
     document.body.appendChild(stay);
     // the header has a 30 design px padding, so the logo is fixed 30 design px from the top left
     const place = (start: number) => {
-      const k = unit();
-      Object.assign(stay.style, { left: `${30 * k}px`, top: `${start + 30 * k}px`, width: `${LOGO.w * k}px`, height: `${LOGO.h * k}px` });
+      const k = k1();
+      const p = pad();
+      Object.assign(stay.style, { left: `${p.x}px`, top: `${start + p.y}px`, width: `${LOGO.w * k}px`, height: `${LOGO.h * k}px` });
     };
 
     const show = (on: boolean) => {
@@ -64,7 +69,7 @@ export function HeaderLogo() {
       tl?.kill();
       if (reduce) return void show(on);
       mark("busy");
-      const d = (LOGO.h + 10) * unit();
+      const d = (LOGO.h + 10) * k1();
       // the logo hands over to / takes back from its copy in the page without moving: same spot on screen
       gsap.set(a, { opacity: on ? 0 : 1 });
       gsap.set(stay, { opacity: on ? 1 : 0 });
@@ -82,7 +87,7 @@ export function HeaderLogo() {
 
     const st = ScrollTrigger.create({
       trigger: hero,
-      start: () => `bottom top+=${140 * unit()}`, // the hero's bottom edge is 40 design px below the logo: the logo stays until just before the hero ends
+      start: () => `bottom top+=${(small() ? 70 : 140 * unit())}`, // the hero's bottom edge is 40 design px below the logo: the logo stays until just before the hero ends
       end: () => ScrollTrigger.maxScroll(window) + 1, // active from there to the end of the page
       refreshPriority: -1, // measured after the page's own pins (the Home moon lock), which make the page longer
       onToggle: (self) => release(self.isActive),
@@ -101,7 +106,7 @@ export function HeaderLogo() {
   }, [path]);
 
   return (
-    <span ref={root} data-flip={heroPage ? "logo" : "word"} className="relative block overflow-hidden" style={{ width: u(WORD.w), height: u(LOGO.h) }}>
+    <span ref={root} data-flip={heroPage ? "logo" : "word"} className="relative block overflow-hidden max-lg:[--u:0.5px]" style={{ width: u(WORD.w), height: u(LOGO.h) }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img ref={logo} src="/img/logo.svg" alt="" className="absolute left-0 top-0 block" style={{ width: u(LOGO.w), height: u(LOGO.h), opacity: heroPage ? 1 : 0 }} />
       {/* eslint-disable-next-line @next/next/no-img-element */}

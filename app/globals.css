@@ -37,7 +37,13 @@
 
 /* The Figma comp is 1440 wide; 1 design px = --u. Layout scales with the viewport. */
 :root {
-  --u: calc(100vw / 1440);
+  /* below 1024px the pages use their own phone/tablet layout; 1 design px is then just 1 css px */
+  --u: 1px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --u: calc(100vw / 1440);
+  }
 }
 
 /* About: the pinned blocks add scroll (design px) and push the page below them down. The values are set here, from the first
