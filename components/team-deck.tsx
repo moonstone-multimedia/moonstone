@@ -244,17 +244,16 @@ export function TeamDeck({ flow }: { flow?: boolean }) {
             aria-label={`${m.name}: read more below`}
             onClick={() => goTo(i)}
             onKeyDown={(e) => e.key === "Enter" && goTo(i)}
-            className="glass-rim deck-glow absolute cursor-pointer select-none"
+            className="glass-rim absolute cursor-pointer select-none"
             style={{
               left: u(CARD.left),
               top: u(CARD.top),
               width: u(CARD.w),
               height: u(CARD.h),
               borderRadius: u(25),
-              // Figma "Rectangle 230" + "Rectangle 232": a near-black card that turns dark navy towards the bottom, under a 20% light grey wash
-              background: "linear-gradient(rgba(217,217,217,0.2), rgba(217,217,217,0.2)), linear-gradient(to bottom, #0a0a0a 36%, #151f28 54%)",
-              backdropFilter: "blur(2px)",
-              WebkitBackdropFilter: "blur(2px)",
+              // Figma: dark grey at the top left going to a faint blue-grey at the bottom right, with a thin blue edge on the left and bottom
+              background: "linear-gradient(rgba(217,217,217,0.2), rgba(217,217,217,0.2)), linear-gradient(160deg, #0a0a0a 30%, #1b2a38 100%)",
+              boxShadow: "inset 1.5px -1.5px 2px -1px rgba(40,140,255,0.5)",
               zIndex: TEAM.length - i,
               touchAction: mode === "touch" ? "pan-y" : undefined,
             }}
