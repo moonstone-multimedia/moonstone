@@ -23,6 +23,7 @@ function Field({
   top,
   width,
   height = 29,
+  wide,
   area,
   type = "text",
   indent = 0,
@@ -38,6 +39,8 @@ function Field({
   top: number;
   width: number;
   height?: number;
+  /** phone and tablet: spans both columns */
+  wide?: boolean;
   area?: boolean;
   type?: string;
   indent?: number | string;
@@ -49,7 +52,10 @@ function Field({
 }) {
   const Tag = area ? "textarea" : "input";
   return (
-    <div className="absolute" style={{ left: u(left), top: u(top), width: u(width), height: u(height) }}>
+    <div
+      className={`absolute max-lg:relative! max-lg:inset-auto! max-lg:w-full! ${area ? "max-lg:h-24!" : "max-lg:h-9!"} ${wide ? "max-lg:md:col-span-2" : ""}`}
+      style={{ left: u(left), top: u(top), width: u(width), height: u(height) }}
+    >
       <Tag
         name={name}
         id={`f-${name}`}
@@ -84,13 +90,13 @@ function Field({
 
 function Check({ name, top, error, children }: { name: string; top: number; error?: string; children: React.ReactNode }) {
   return (
-    <div className="absolute" style={{ left: u(35), top: u(top), width: u(560) }}>
-      <label className="flex cursor-pointer items-start" style={{ gap: u(5), fontSize: u(10), lineHeight: u(12) }}>
+    <div className="absolute max-lg:static! max-lg:w-full! max-lg:md:col-span-2" style={{ left: u(35), top: u(top), width: u(560) }}>
+      <label className="flex cursor-pointer items-start max-lg:gap-3! max-lg:text-xs! max-lg:leading-4!" style={{ gap: u(5), fontSize: u(10), lineHeight: u(12) }}>
         <input type="checkbox" name={name} className="peer sr-only" aria-invalid={error ? true : undefined} />
         {/* the 7 x 7 box; a dark dot shows when ticked */}
         <span
           aria-hidden
-          className="relative mt-[3px] block shrink-0 bg-[#d9d9d9] peer-checked:after:absolute peer-checked:after:inset-[2px] peer-checked:after:bg-[#121212] peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-white"
+          className="relative mt-[3px] block shrink-0 bg-[#d9d9d9] max-lg:mt-0.5! max-lg:size-4! peer-checked:after:absolute peer-checked:after:inset-[2px] peer-checked:after:bg-[#121212] peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-white"
           style={{ width: u(7), height: u(7), marginTop: u(2.5) }}
         />
         <span className="text-white">
@@ -181,7 +187,7 @@ export function ContactForm() {
       noValidate
       onSubmit={submit}
       aria-label="Contact form"
-      className="glass-rim absolute"
+      className="glass-rim absolute max-lg:static! max-lg:mx-5 max-lg:block! max-lg:h-auto! max-lg:w-auto! max-lg:order-2 max-lg:rounded-[20px]! max-lg:p-5 max-lg:md:mx-10"
       style={{
         left: u(686),
         top: u(158),
@@ -193,13 +199,14 @@ export function ContactForm() {
         WebkitBackdropFilter: "blur(2px)",
       }}
     >
-      <fieldset disabled={status === "sending" || status === "sent"} className="contents">
+      <fieldset disabled={status === "sending" || status === "sent"} className="contents max-lg:grid max-lg:grid-cols-1 max-lg:gap-x-5 max-lg:gap-y-4 max-lg:md:grid-cols-2">
         <Field name="first_name" label="First Name" star required left={35} top={35} width={284} error={errors.first} autoComplete="given-name" />
         <Field name="last_name" label="Last Name" left={340} top={35} width={279} autoComplete="family-name" />
-        <Field name="organization" label="Organization" left={35} top={98} width={584} autoComplete="organization" />
+        <Field name="organization" label="Organization" wide left={35} top={98} width={584} autoComplete="organization" />
         {/* the dial code sits after the flag; the label and typed number start after it */}
+        <div className="contents max-lg:relative max-lg:block">
         <Field name="phone" label="Contact" type="tel" left={35} top={161} width={284} indent={`calc(${u(61)} + ${country.dial.length * 0.58}em)`} error={errors.phone} autoComplete="tel-national" onCheck={check("phone", (v) => validatePhone(v, country))} />
-        <span aria-hidden className="pointer-events-none absolute text-white" style={{ left: u(88), top: u(161), fontSize: u(16), lineHeight: u(19) }}>
+        <span aria-hidden className="pointer-events-none absolute text-white max-lg:left-[53px]! max-lg:top-0!" style={{ left: u(88), top: u(161), fontSize: u(16), lineHeight: u(19) }}>
           {country.dial}
         </span>
         <CountryPicker
@@ -215,8 +222,9 @@ export function ContactForm() {
             });
           }}
         />
+        </div>
         <Field name="email" label="Email" star required type="email" left={340} top={161} width={279} error={errors.email} autoComplete="email" onCheck={check("email", validateEmail)} />
-        <Field name="message" label="Message" area left={35} top={224} width={584} height={68} />
+        <Field name="message" label="Message" area wide left={35} top={224} width={584} height={68} />
 
         <Check name="terms" top={309} error={errors.consent}>
           By submitting this form, you agree that the information shared will be used within the framework of our{" "}
@@ -241,7 +249,7 @@ export function ContactForm() {
         type="submit"
         disabled={status === "sending" || status === "sent"}
         aria-live="polite"
-        className="absolute cursor-pointer bg-[#121212] text-white transition-colors duration-200 hover:bg-black disabled:cursor-default"
+        className="absolute cursor-pointer bg-[#121212] text-white transition-colors duration-200 hover:bg-black disabled:cursor-default max-lg:static! max-lg:mt-5 max-lg:block max-lg:h-12! max-lg:w-full! max-lg:rounded-full!"
         style={{ left: u(35), top: u(369), width: u(584), height: u(39), borderRadius: u(15), fontSize: u(16) }}
       >
         {SUBMIT_LABEL[status]}

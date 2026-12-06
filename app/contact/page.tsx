@@ -24,18 +24,21 @@ const Dot = ({ children }: { children: React.ReactNode }) => (
 
 export default function Page() {
   return (
-    <main className="relative overflow-hidden bg-white text-white" style={{ paddingTop: u(800) }}>
+    <main className="relative flex flex-col overflow-hidden bg-white text-white max-lg:bg-[#0f4a6c] max-lg:pt-0! lg:block" style={{ paddingTop: u(800) }}>
       <JsonLd data={pageGraph(page("/contact"), [faqLd(FAQ)], "ContactPage")} />
       <HashScroll />
-      <div aria-hidden className="absolute inset-x-0 top-0" style={{ height: u(1018.4), backgroundImage: duskOnWhite }} />
+      <div aria-hidden className="absolute inset-x-0 top-0 max-lg:hidden" style={{ height: u(1018.4), backgroundImage: duskOnWhite }} />
+      {/* phone and tablet: the page is blue, black at the very top */}
+      <div aria-hidden className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[#0a0a0a] to-transparent lg:hidden" />
 
-      <h1 className="absolute" style={{ left: u(91), top: u(202.2), fontSize: u(100), lineHeight: u(108) }}>
+      <h1 className="absolute max-lg:relative! max-lg:inset-auto! max-lg:order-1 max-lg:px-5 max-lg:pb-8 max-lg:pt-[104px] max-lg:text-[44px]! max-lg:leading-[48px]! md:max-lg:px-10 md:max-lg:text-[64px]! md:max-lg:leading-[68px]!" style={{ left: u(91), top: u(202.2), fontSize: u(100), lineHeight: u(108) }}>
         Let’s Work
         <br />
         Together
       </h1>
 
-      <address className="absolute not-italic" style={{ left: u(91), top: u(454.7), fontSize: u(16), lineHeight: u(20) }}>
+      <div className="absolute max-lg:relative! max-lg:inset-auto! max-lg:order-3 max-lg:px-5 max-lg:pb-40 max-lg:pt-10 max-lg:text-base! md:max-lg:px-10" style={{ left: u(91), top: u(454.7), fontSize: u(16), lineHeight: u(20) }}>
+      <address className="not-italic">
         Moonstone Multimedia LLP
         <br />
         <br />
@@ -46,7 +49,7 @@ export default function Page() {
         Mumbai, Maharashtra – 400063
       </address>
 
-      <div className="absolute" style={{ left: u(91), top: u(579.7), fontSize: u(16), lineHeight: u(20) }}>
+      <div style={{ marginTop: u(25) }}>
         <div className="flex items-center" style={{ gap: u(14) }}>
           <Dot>
             <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
@@ -74,6 +77,7 @@ export default function Page() {
             </a>
           </p>
         </div>
+      </div>
       </div>
 
       <ContactForm />

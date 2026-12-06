@@ -60,7 +60,7 @@ export function CountryPicker({ value, onChange }: { value: Country; onChange: (
   };
 
   return (
-    <div ref={root} className="absolute" style={{ left: u(35), top: u(161) }}>
+    <div ref={root} className="absolute max-lg:left-0! max-lg:top-0!" style={{ left: u(35), top: u(161) }}>
       <button
         type="button"
         aria-label={`Country code: ${value.name} ${value.dial}`}
