@@ -10,5 +10,5 @@ export const SERVICES = [
   ["Event and Pop-Up Management", "Plan pop ups and collaborations in key markets. Host invite only previews to build exclusivity."],
 ] as const;
 
-/** Four placeholder folders (all use the same photo in Figma). */
-export const FOLDERS = [13.65, 573.65, 1133.65, 1693.65];
+/** Left edge (design px) of each project folder, 560 apart; the project order is PROJECTS in lib/projects.ts. */
+export const FOLDERS = [13.65, 573.65, 1133.65, 1693.65, 2253.65];

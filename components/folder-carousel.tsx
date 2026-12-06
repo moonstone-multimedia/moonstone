@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { FOLDERS } from "@/lib/moonstoned";
 import { u } from "@/lib/lenis";
+import { PROJECTS, type Project } from "@/lib/projects";
 
-// Figma "projects": four folders; the arrow slides them 813.65 left (smart animate "Slow", 2.08s) and flips; hovering a folder turns it crimson and lifts the photo (1.25s).
-const SLIDE = 813.65;
+// Figma "projects": five folders, one per project (click opens it); the arrow slides them 1373.65 left (smart animate "Slow", 2.08s) and flips; hovering a folder turns it crimson and lifts the photo (1.25s).
+const SLIDE = 1373.65;
 const mix = (a: number, b: number) => `calc(var(--u) * (${a} + ${b - a} * var(--p)))`;
 
-function Folder({ x }: { x: number }) {
-  const el = useRef<HTMLDivElement>(null);
+function Folder({ x, project }: { x: number; project: Project }) {
+  const el = useRef<HTMLAnchorElement>(null);
   const tween = useRef<gsap.core.Tween | null>(null);
   useEffect(() => () => void tween.current?.kill(), []);
   const to = (p: number) => {
@@ -18,12 +20,16 @@ function Folder({ x }: { x: number }) {
     tween.current = gsap.to(el.current, { "--p": p, duration: 1.25, ease: "power2.inOut" });
   };
   return (
-    <div
+    <Link
       ref={el}
-      className="absolute top-0 overflow-hidden"
+      href={`/moonstoned/projects/${project.slug}`}
+      aria-label={`${project.name}: view project`}
+      className="absolute top-0 block overflow-hidden"
       style={{ "--p": 0, left: u(x), width: u(560), height: u(491) } as React.CSSProperties}
       onPointerEnter={() => to(1)}
       onPointerLeave={() => to(0)}
+      onFocus={() => to(1)}
+      onBlur={() => to(0)}
     >
       <div className="absolute" style={{ left: u(45.21), top: u(48.82), width: u(469.573), height: u(393.367) }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -47,7 +53,12 @@ function Folder({ x }: { x: number }) {
         <div className="absolute inset-0" style={{ background: "rgba(90,90,90,0.2)", opacity: "calc(1 - var(--p))" }} />
         <div className="absolute inset-0" style={{ background: "rgba(179,30,50,0.2)", opacity: "var(--p)" }} />
       </div>
-    </div>
+      {/* the hint: the name always, the call to click once the folder opens */}
+      <div className="absolute inset-x-0 text-center text-white" style={{ bottom: u(66), fontSize: u(20), opacity: "var(--p)", transform: `translateY(calc(var(--u) * 12 * (1 - var(--p))))` }}>
+        <p className="font-medium" style={{ fontSize: u(26) }}>{project.name}</p>
+        <p style={{ marginTop: u(6) }}>Click to view project →</p>
+      </div>
+    </Link>
   );
 }
 
@@ -68,8 +79,8 @@ export function FolderCarousel() {
   return (
     <section ref={root} className="relative overflow-hidden bg-white" style={{ height: u(491), "--s": 0 } as React.CSSProperties} aria-label="Projects">
       <div ref={track} className="absolute inset-0" style={{ transform: `translateX(calc(var(--u) * ${-SLIDE} * var(--s)))` }}>
-        {FOLDERS.map((x) => (
-          <Folder key={x} x={x} />
+        {FOLDERS.map((x, i) => (
+          <Folder key={x} x={x} project={PROJECTS[i]} />
         ))}
       </div>
       <button
