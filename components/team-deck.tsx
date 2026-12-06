@@ -251,7 +251,8 @@ export function TeamDeck({ flow }: { flow?: boolean }) {
               width: u(CARD.w),
               height: u(CARD.h),
               borderRadius: u(25),
-              background: "rgba(217,217,217,0.2)",
+              // Figma: grey at the top left going to steel blue at the bottom right
+              background: "linear-gradient(155deg, rgba(217,217,217,0.2) 0%, rgba(120,165,205,0.42) 100%)",
               backdropFilter: "blur(2px)",
               WebkitBackdropFilter: "blur(2px)",
               zIndex: TEAM.length - i,
