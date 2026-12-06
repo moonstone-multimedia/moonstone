@@ -29,7 +29,8 @@ export function MoonMobile() {
     const sc = scene.current!;
     const [b, fr, bx] = [ball.current, front.current, box.current];
     const k = unitAt(sc);
-    const place = () => gsap.set(ball.current, { xPercent: -50, yPercent: -50, left: "50%", top: (684 + HILL_TOP) * k, width: 230.675 * k, height: 230.675 * k });
+    // the ball starts half behind the mountain ridge, so it rises from the hill
+    const place = () => gsap.set(ball.current, { xPercent: -50, yPercent: -50, left: "50%", top: (650 + HILL_TOP) * k, width: 230.675 * k, height: 230.675 * k });
     place();
     // the dome is a true circle centred on the CTA box and just big enough to hold it (it may run past the screen edges, never cut by the scene)
     const dome = () => {
