@@ -9,6 +9,7 @@ import { Moon } from "@/components/moon";
 import { Preloader } from "@/components/preloader";
 import { Statement } from "@/components/statement";
 import { UpcomingEvents } from "@/components/upcoming-events";
+import { SHOW_UPCOMING } from "@/lib/events";
 
 export const metadata: Metadata = pageMetadata("/");
 
@@ -22,7 +23,7 @@ export default function Home() {
         <h1 className="sr-only">Moonstone Multimedia: an independent creative company in Kolkata and Mumbai</h1>
         <DesktopOnly>
           <Hero />
-          <UpcomingEvents />
+          {SHOW_UPCOMING && <UpcomingEvents />}
           <Statement />
           <Moon />
         </DesktopOnly>

@@ -15,6 +15,9 @@ export type Event = {
   city: string;
 };
 
+/** false hides the Upcoming section on Home and Events (the event page itself stays); set true to bring it back. */
+export const SHOW_UPCOMING: boolean = false;
+
 /** The one event on the site for now. The home row and the event page both read it. */
 export const OLINDO: Event = {
   slug: "olindo",

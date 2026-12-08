@@ -10,6 +10,7 @@ import { UpcomingEvents } from "@/components/upcoming-events";
 import { IPS } from "@/lib/ips";
 import { ctaEnd } from "@/lib/cta";
 import { u } from "@/lib/lenis";
+import { SHOW_UPCOMING } from "@/lib/events";
 
 export const metadata: Metadata = pageMetadata("/events");
 
@@ -20,7 +21,7 @@ export default function Page() {
       <JsonLd data={pageGraph(page("/events"))} />
       <DesktopOnly>
         <EventsHero />
-        <UpcomingEvents showAll={false} />
+        {SHOW_UPCOMING && <UpcomingEvents showAll={false} />}
         {IPS.map((ip) => (
           <IpSection key={ip.key} ip={ip} />
         ))}

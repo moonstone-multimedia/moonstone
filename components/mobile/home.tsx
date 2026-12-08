@@ -2,6 +2,7 @@ import { MoonMobile } from "@/components/mobile/moon";
 import { HeroCaption } from "@/components/mobile/hero-caption";
 import { LoopVideo } from "@/components/loop-video";
 import { UpcomingMobile } from "@/components/mobile/upcoming";
+import { SHOW_UPCOMING } from "@/lib/events";
 
 const STATS = ["25+ Artists Collaborated With", "50+ Projects Delivered", "15+ Brands Worked With", "10+ Live Experiences Produced"];
 
@@ -14,7 +15,7 @@ export function HomeMobile() {
         <HeroCaption />
       </section>
 
-      <UpcomingMobile />
+      {SHOW_UPCOMING && <UpcomingMobile />}
 
       <section className="bg-white px-5 pb-8 text-black md:px-10">
         <p className="max-w-[520px] text-sm font-light leading-6 opacity-80 md:text-base">
