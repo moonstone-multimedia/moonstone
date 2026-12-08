@@ -17,7 +17,7 @@ export function HomeMobile() {
 
       {SHOW_UPCOMING && <UpcomingMobile />}
 
-      <section className="bg-white px-5 pb-8 text-black md:px-10">
+      <section className="bg-white px-5 pb-8 pt-12 text-black md:px-10 md:pt-16">
         <p className="max-w-[520px] text-sm font-light leading-6 opacity-80 md:text-base">
           Our ambition is to build a creative institution where music and cinema grow together, each informing and enriching the other.
         </p>
