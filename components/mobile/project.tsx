@@ -10,18 +10,23 @@ import { PROJECT_TEXT, PROJECTS, type Block, type Project } from "@/lib/projects
 gsap.registerPlugin(ScrollTrigger);
 
 type Img = Extract<Block, { t: "img" }>;
-type Item = { t: "row"; imgs: Img[] } | Exclude<Block, { t: "img" }>;
+type Text = Extract<Block, { t: "text" }>;
+type Item = { t: "row"; imgs: Img[] } | { t: "side"; img: Img; text: Text } | Exclude<Block, { t: "img" }>;
 
-/** Photos that sit side by side at the same height in the desktop layout stay side by side; every other photo gets the full width. */
+/** Photos that sit side by side at the same height in the desktop layout stay side by side; every other photo gets the full width. Text that sits beside a photo on desktop (ITC) goes under it on phones and beside it on tablets. */
 function items(project: Project): Item[] {
   const out: Item[] = [];
   for (const b of project.blocks) {
     if (b.t === "text" && b.only && b.only !== project.slug) continue;
+    const last = out[out.length - 1];
+    if (b.t === "text" && last?.t === "row" && last.imgs.length === 1 && b.x > last.imgs[0].x + last.imgs[0].w && Math.abs(b.y - last.imgs[0].y) < 20) {
+      out[out.length - 1] = { t: "side", img: last.imgs[0], text: b };
+      continue;
+    }
     if (b.t !== "img") {
       out.push(b);
       continue;
     }
-    const last = out[out.length - 1];
     if (last?.t === "row" && Math.abs(last.imgs[0].y - b.y) < 2 && Math.abs(last.imgs[0].h - b.h) < 2) last.imgs.push(b);
     else out.push({ t: "row", imgs: [b] });
   }
@@ -93,10 +98,17 @@ export function ProjectMobile({ project }: { project: Project }) {
       <div className="mx-auto max-w-[720px] space-y-4 px-5 py-8 md:px-0">
         {items(project).map((it, i) =>
           it.t === "row" ? (
-            <div key={i} className={`grid gap-3 ${it.imgs.length > 2 ? "grid-cols-2 md:grid-cols-4" : it.imgs.length === 2 ? "grid-cols-2" : ""}`}>
+            <div key={i} className={`grid gap-3 ${it.imgs.length === 3 ? "grid-cols-3" : it.imgs.length > 3 ? "grid-cols-2 md:grid-cols-4" : it.imgs.length === 2 ? "grid-cols-2" : ""}`}>
               {it.imgs.map((b) => (
                 <Photo key={b.src} b={b} />
               ))}
+            </div>
+          ) : it.t === "side" ? (
+            <div key={i} className="grid gap-4 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] md:items-start md:gap-6">
+              <Photo b={it.img} />
+              <p data-rise className="text-base font-light leading-6">
+                {it.text.text ?? PROJECT_TEXT}
+              </p>
             </div>
           ) : it.t === "text" ? (
             <p key={i} data-rise className={it.heading ? "pt-2 text-xl" : "text-base font-light leading-6"}>
