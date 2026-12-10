@@ -17,7 +17,7 @@ export const SITE = {
   legalName: "Moonstone Multimedia LLP",
   description:
     "Independent creative company in Kolkata and Mumbai across music, culture and marketing: a record label, live events, original IPs and Moonstone*d, our marketing arm.",
-  email: "moonstonemultimedia@gmail.com", // as on the Contact page ("For Queries")
+  email: "moonstonemultimedia@gmail.com", // listed on the Contact page under "For Queries and Sponsorship"
   phone: "+91 98743 25470",
   cities: ["Kolkata", "Mumbai"],
   logo: "/img/logo.png",

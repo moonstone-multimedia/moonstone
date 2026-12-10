@@ -63,17 +63,14 @@ export default function Page() {
             <path d="M4 5h16a1 1 0 0 1 1 1v.4l-9 5.6-9-5.6V6a1 1 0 0 1 1-1zm-1 4.1V18a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9.1l-8.5 5.3a1 1 0 0 1-1 0z" />
           </Dot>
           <p>
-            For Queries:
+            For Queries and Sponsorship:
+            <br />
+            <a href="mailto:contact@moonstonemultimedia.com" className={link}>
+              contact@moonstonemultimedia.com
+            </a>
             <br />
             <a href="mailto:moonstonemultimedia@gmail.com" className={link}>
               moonstonemultimedia@gmail.com
-            </a>
-            <br />
-            <br />
-            For Sponsorship:
-            <br />
-            <a href="mailto:sayanid@moonstonemultimedia.com" className={link}>
-              sayanid@moonstonemultimedia.com
             </a>
           </p>
         </div>
