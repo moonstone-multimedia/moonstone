@@ -12,3 +12,12 @@ export const SERVICES = [
 
 /** Left edge (design px) of each project folder, 560 apart; the project order is PROJECTS in lib/projects.ts. */
 export const FOLDERS = [13.65, 573.65, 1133.65, 1693.65, 2253.65];
+
+/** Where each project's cover photo sits in its folder window, as Figma crops it (% of the 454.17 x 318.5 window). */
+export const COVERS: Record<string, { w: number; h: number; l: number; t: number }> = {
+  "zeiss-vision-center": { w: 158.09, h: 330.14, l: -28.05, t: -113.65 },
+  "rare-by-rani": { w: 105.41, h: 100, l: -2.7, t: 0 },
+  "disha-eye-hospitals": { w: 117.82, h: 102.85, l: -8.91, t: -1.68 },
+  itc: { w: 99.96, h: 222.89, l: -0.06, t: -50.19 },
+  "disha-optix-madhyamgram": { w: 105.41, h: 103.9, l: -2.92, t: -2 },
+};

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { FOLDERS } from "@/lib/moonstoned";
+import { COVERS, FOLDERS } from "@/lib/moonstoned";
 import { u } from "@/lib/lenis";
 import { PROJECTS, type Project } from "@/lib/projects";
 
@@ -11,7 +11,26 @@ import { PROJECTS, type Project } from "@/lib/projects";
 const SLIDE = 1373.65;
 const mix = (a: number, b: number) => `calc(var(--u) * (${a} + ${b - a} * var(--p)))`;
 
+const WIN = { w: 454.173, h: 318.498 }; // the photo window at rest
+const HOVER_H = 398.9; // and lifted
+const ZOOM = 803.1 / 478.74; // the photo grows by this much on hover, about the middle of what shows
+// Figma lifts the photo a little more (58.9 design px) so the lower part of the picture shows
+
+/** The cover's rect inside the window at rest and on hover, in design px. */
+function cover(slug: string) {
+  const c = COVERS[slug];
+  const rest = { l: (c.l * WIN.w) / 100, t: (c.t * WIN.h) / 100, w: (c.w * WIN.w) / 100, h: (c.h * WIN.h) / 100 };
+  const w = rest.w * ZOOM;
+  const h = rest.h * ZOOM;
+  const fx = (WIN.w / 2 - rest.l) / rest.w;
+  const fy = (WIN.h / 2 - rest.t) / rest.h;
+  const clamp = (v: number, min: number) => Math.min(0, Math.max(min, v)); // never show an edge
+  const hover = { l: clamp(WIN.w / 2 - fx * w, WIN.w - w), t: clamp(HOVER_H / 2 - fy * h - 58.9, HOVER_H - h), w, h };
+  return { rest, hover };
+}
+
 export function Folder({ x, project }: { x: number; project: Project }) {
+  const { rest, hover } = cover(project.slug);
   const el = useRef<HTMLAnchorElement>(null);
   const tween = useRef<gsap.core.Tween | null>(null);
   useEffect(() => () => void tween.current?.kill(), []);
@@ -40,10 +59,10 @@ export function Folder({ x, project }: { x: number; project: Project }) {
       <div className="absolute overflow-hidden" style={{ left: u(52.3), top: mix(98.36, 17.95), width: u(454.173), height: mix(318.5, 398.9), borderRadius: u(30) }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/img/moonstoned/folder-photo.jpg"
+          src={`/img/moonstoned/covers/${project.slug}.webp`}
           alt=""
           className="absolute max-w-none"
-          style={{ left: mix(-12.26, -174.44), top: mix(0, -126.6), width: mix(478.74, 803.1), height: mix(318.5, 534.3) }}
+          style={{ left: mix(rest.l, hover.l), top: mix(rest.t, hover.t), width: mix(rest.w, hover.w), height: mix(rest.h, hover.h) }}
         />
       </div>
       <div
