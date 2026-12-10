@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CTA_H, CTA_HOVER } from "@/lib/cta";
 import { DESKTOP, getLenis, u, unit } from "@/lib/lenis";
+import { hidePill } from "@/lib/pill";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -90,7 +91,7 @@ export function Moon() {
           invalidateOnRefresh: true,
           // on Home the "Let's work together" pill is hidden only while this section is locked (this box has no data-cta)
           onToggle: (self) => {
-            gsap.to("[data-pill]", { autoAlpha: self.isActive ? 0 : 1, duration: 0.3, overwrite: "auto" });
+            hidePill("moon", self.isActive);
             capSpeed(self.isActive);
           },
         },

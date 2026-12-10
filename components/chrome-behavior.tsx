@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CTA_H } from "@/lib/cta";
 import { unit, visibleHero } from "@/lib/lenis";
+import { hidePill, resetPill } from "@/lib/pill";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,7 +16,7 @@ const DEAD_ZONE = 8; // px of scroll before the direction counts
  * Header chrome behaviour (renders nothing):
  * - the navbar ([data-nav]) slides up when scrolling down and back when scrolling up; on pages with a photo hero it only starts
  *   400 design px after the logo has flipped to the wordmark (and the flip has finished), elsewhere from the start
- * - the "Let's work together" pill ([data-pill]) fades out once half of a "Let's build something" box ([data-cta]) is on screen and returns when the footer is half way up the window, or when scrolling back above the box
+ * - the "Let's work together" pill ([data-pill]) fades out on Home once the hero has ended (it stays out for the rest of the page), and elsewhere once half of a "Let's build something" box ([data-cta]) is on screen and returns when the footer is half way up the window, or when scrolling back above the box
  */
 export function ChromeBehavior() {
   const path = usePathname();
@@ -71,6 +72,18 @@ export function ChromeBehavior() {
         }),
       );
     }
+    // Home: the pill belongs to the hero; it goes once the hero has ended above it and returns when you scroll back up
+    if (hero && pill && path === "/") {
+      triggers.push(
+        ScrollTrigger.create({
+          trigger: hero,
+          start: () => `bottom bottom-=${109 * unit()}`, // the pill is 50 design px up and 59 tall: the hero's bottom edge has passed it
+          end: () => ScrollTrigger.maxScroll(window) + 1,
+          refreshPriority: -1,
+          onToggle: (self) => hidePill("hero", self.isActive),
+        }),
+      );
+    }
     // pages that stream in (the project pages read their route inside Suspense) mount the CTA box after this effect has run
     const watchCta = (cta: Element) => {
       triggers.push(
@@ -80,7 +93,7 @@ export function ChromeBehavior() {
           start: () => `top bottom-=${(CTA_H / 2) * unit()}`, // half of the box is on screen
           endTrigger: footer ?? cta,
           end: footer ? "top 50%" : "bottom top", // the footer reaches the middle of the window
-          onToggle: (self) => gsap.to(pill, { autoAlpha: self.isActive ? 0 : 1, duration: 0.3, overwrite: "auto" }),
+          onToggle: (self) => hidePill("cta", self.isActive),
         }),
       );
     };
@@ -108,7 +121,7 @@ export function ChromeBehavior() {
       observer?.disconnect();
       triggers.forEach((t) => t.kill());
       gsap.set(nav, { clearProps: "transform,opacity,visibility" });
-      if (pill) gsap.set(pill, { clearProps: "opacity,visibility" });
+      resetPill();
     };
   }, [path]);
 
