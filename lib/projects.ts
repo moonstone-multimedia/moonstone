@@ -69,11 +69,11 @@ const itc: Block[] = [
 ];
 
 const O = "/img/projects/disha-optix-madhyamgram";
-/** Figma 152:27599: the top three are the Rare By Rani shots. */
+/** Figma 152:27599. */
 const optix: Block[] = [
-  { t: "img", src: `${R}/1801.webp`, x: 492.89, y: 454.22, w: 515.23, h: 342.77 },
-  { t: "img", src: `${R}/2223.webp`, x: 1018.26, y: 454.21, w: 361.98, h: 695.55 },
-  { t: "img", src: `${R}/2409.webp`, x: 492.89, y: 806.95, w: 515.23, h: 342.82 },
+  { t: "img", src: `${O}/1801.webp`, x: 492.89, y: 454.22, w: 515.23, h: 342.77 },
+  { t: "img", src: `${O}/2223.webp`, x: 1018.26, y: 454.21, w: 361.98, h: 695.55 },
+  { t: "img", src: `${O}/2409.webp`, x: 492.89, y: 806.95, w: 515.23, h: 342.82 },
   { t: "text", x: 494.93, y: 1249.76, w: 885.31 },
   { t: "img", src: `${O}/woodwave-1.webp`, x: 492.89, y: 1432.76, w: 289.27, h: 434.8 },
   { t: "img", src: `${O}/1335-1.webp`, x: 791.93, y: 1432.76, w: 289.27, h: 434.8 },
