@@ -186,11 +186,23 @@ export function TeamDeck({ flow }: { flow?: boolean }) {
         gsap.to(c, { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.3, ease: "power2.out" });
       }
     };
+    // scrolling back up to the deck (or above it) deals every card back onto the stack
+    const reset = () => {
+      drag = null;
+      if (!top) return;
+      top = 0;
+      gsap.killTweensOf([...cards, ...ghosts, ...texts]);
+      gsap.to(cards, { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out", stagger: 0.05 });
+      gsap.to(texts, { opacity: (i) => (i ? 0 : 1), duration: 0.4 });
+      gsap.to(ghosts, { opacity: 0.18, duration: 0.4 });
+    };
+    const back = ScrollTrigger.create({ trigger: el, start: "top bottom", end: "bottom top", onEnterBack: reset, onLeaveBack: reset });
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", up);
     el.addEventListener("pointercancel", up);
     return () => {
+      back.kill();
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);
