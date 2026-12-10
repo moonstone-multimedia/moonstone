@@ -41,6 +41,18 @@ const layout: Block[] = [
   { t: "link", x: 495, y: 3455, href: "https://drive.google.com/file/d/1auvL1gOo_bwRiY_bfjHDnY7LQQY8gsBg/view?usp=sharing" },
 ];
 
+const R = "/img/projects/rare-by-rani";
+/** Figma 152:27294. */
+const rare: Block[] = [
+  { t: "img", src: `${R}/1801.webp`, x: 492.89, y: 454.64, w: 515.23, h: 342.77 },
+  { t: "img", src: `${R}/2223.webp`, x: 1018.26, y: 454.64, w: 361.98, h: 695.55 },
+  { t: "img", src: `${R}/2409.webp`, x: 492.89, y: 807.38, w: 515.23, h: 342.82 },
+  { t: "text", x: 494.93, y: 1250.19, w: 885.31 },
+  { t: "img", src: `${R}/woodwave-1.webp`, x: 492.89, y: 1433.19, w: 438.63, h: 659.31 },
+  { t: "img", src: `${R}/1335.webp`, x: 941.61, y: 1433.19, w: 438.63, h: 659.31 },
+  { t: "img", src: `${R}/1723.webp`, x: 492.89, y: 2102.43, w: 887.35, h: 322.22 },
+];
+
 const disha = { src: "/img/projects/disha-logo.webp", w: 419.23, h: 81.57 };
 
 /** Order is the order of the left list and of the folders. */
@@ -58,8 +70,8 @@ export const PROJECTS: Project[] = [
     name: "Rare By Rani",
     subtitle: "Product Shoot & Owner Portfolio",
     logo: { src: "/img/projects/rare-logo.svg", w: 167.99, h: 73.29 },
-    cta: 3736.43,
-    blocks: layout,
+    cta: 2724.3,
+    blocks: rare,
   },
   {
     slug: "disha-eye-hospitals",

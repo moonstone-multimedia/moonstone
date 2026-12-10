@@ -29,10 +29,10 @@ export function ProjectPage({ project }: { project: Project }) {
 function ProjectDesktop({ project }: { project: Project }) {
   const root = useRef<HTMLElement>(null);
 
-  // the list follows the page, then stops with its last name level with "Link to the video" and scrolls away with the page
+  // the list follows the page, then stops with its last name level with "Link to the video" (or the last block) and scrolls away with the page
   useEffect(() => {
     const lists = document.querySelectorAll<HTMLElement>("[data-plist]");
-    const link = project.blocks.find((b) => b.t === "link");
+    const link = project.blocks.find((b) => b.t === "link") ?? project.blocks.at(-1); // pages without a video link stop at their last block
     if (!link) return;
     const move = () => {
       const stop = (link.y - 207.84 - 4 * 34) * unit();
