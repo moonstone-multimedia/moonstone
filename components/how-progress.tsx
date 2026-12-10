@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { u, unit } from "@/lib/lenis";
+import { DESKTOP, getLenis, u, unit } from "@/lib/lenis";
 import { PROGRESS_H } from "@/lib/orbit";
 import { POINTS } from "@/lib/how-points";
 
@@ -29,6 +29,34 @@ export function HowProgress() {
       nodes.forEach((_, i) => light(i, true));
       return;
     }
+    // Easy scroll: one wheel gesture glides to the next point (four to finish), one the other way goes back; past the ends normal scrolling resumes.
+    let holding = false; // a step is gliding (or its trackpad inertia is still arriving): swallow the wheel
+    let lastWheel = 0;
+    const onWheel = (e: WheelEvent) => {
+      const lenis = getLenis();
+      const now = performance.now();
+      const fresh = now - lastWheel > 100; // trackpad inertia keeps one gesture going
+      lastWheel = now;
+      if (!lenis || window.innerWidth < DESKTOP || Math.abs(e.deltaY) < 2 || e.ctrlKey) return;
+      if (holding && !fresh) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        return;
+      }
+      holding = false;
+      const vh = window.innerHeight;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const at = nodes.map((_, i) => top + (FIRST + GAP * i) * unit() - 0.6 * vh + 4);
+      const y = window.scrollY;
+      const down = e.deltaY > 0;
+      const to = down ? at.find((t) => t > y + 8) : [...at].reverse().find((t) => t < y - 8);
+      if (to === undefined || Math.abs(to - y) > vh) return; // before the first point, after the last, or not at this section yet
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      holding = true;
+      lenis.scrollTo(to, { duration: 0.9, lock: true, force: true });
+    };
+    window.addEventListener("wheel", onWheel, { capture: true, passive: false });
     const lit = nodes.map(() => false);
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -62,7 +90,10 @@ export function HowProgress() {
         }),
       );
     }, el);
-    return () => ctx.revert();
+    return () => {
+      window.removeEventListener("wheel", onWheel, { capture: true });
+      ctx.revert();
+    };
   }, []);
 
   return (
