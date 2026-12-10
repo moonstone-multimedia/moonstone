@@ -53,6 +53,35 @@ const rare: Block[] = [
   { t: "img", src: `${R}/1723.webp`, x: 492.89, y: 2102.43, w: 887.35, h: 322.22 },
 ];
 
+const VIDEO = "https://drive.google.com/file/d/16_2fm29rVXFMq02BbnZcdxVdSA1iKpQu/view?usp=sharing";
+/** Figma 152:27430. */
+const voice: Block[] = [
+  { t: "img", src: "/img/projects/disha-eye-hospitals/voice-of-sight.webp", x: 492.89, y: 453.64, w: 887.35, h: 498.79 },
+  { t: "link", x: 494.93, y: 966.21, href: VIDEO },
+  { t: "text", x: 494.93, y: 1052.44, w: 885.31 },
+  { t: "link", x: 495, y: 1190, href: VIDEO },
+];
+
+/** Figma 152:27773: the text sits beside the photo. */
+const itc: Block[] = [
+  { t: "img", src: "/img/projects/itc/avartana.webp", x: 492.89, y: 453.64, w: 418.1, h: 742.86 },
+  { t: "text", x: 955.39, y: 453.64, w: 424.61 },
+];
+
+const O = "/img/projects/disha-optix-madhyamgram";
+/** Figma 152:27599: the top three are the Rare By Rani shots. */
+const optix: Block[] = [
+  { t: "img", src: `${R}/1801.webp`, x: 492.89, y: 454.22, w: 515.23, h: 342.77 },
+  { t: "img", src: `${R}/2223.webp`, x: 1018.26, y: 454.21, w: 361.98, h: 695.55 },
+  { t: "img", src: `${R}/2409.webp`, x: 492.89, y: 806.95, w: 515.23, h: 342.82 },
+  { t: "text", x: 494.93, y: 1249.76, w: 885.31 },
+  { t: "img", src: `${O}/woodwave-1.webp`, x: 492.89, y: 1432.76, w: 289.27, h: 434.8 },
+  { t: "img", src: `${O}/1335-1.webp`, x: 791.93, y: 1432.76, w: 289.27, h: 434.8 },
+  { t: "img", src: `${O}/1335-2.webp`, x: 1090.97, y: 1432.76, w: 289.27, h: 434.8 },
+  { t: "img", src: `${O}/woodwave-2.webp`, x: 492.89, y: 1877.5, w: 438.63, h: 545.41 },
+  { t: "img", src: `${O}/specs.webp`, x: 941.52, y: 1877.5, w: 438.72, h: 545.41 },
+];
+
 const disha = { src: "/img/projects/disha-logo.webp", w: 419.23, h: 81.57 };
 
 /** Order is the order of the left list and of the folders. */
@@ -78,24 +107,24 @@ export const PROJECTS: Project[] = [
     name: "Disha Eye Hospitals",
     subtitle: "Voice of Sight - Documentary",
     logo: { src: "/img/projects/disha-eye-logo.svg", w: 149.66, h: 79.81 },
-    cta: 3736.43,
-    blocks: layout,
+    cta: 1435.43,
+    blocks: voice,
   },
   {
     slug: "itc",
     name: "ITC",
     subtitle: "4 Year Anniversary of Avartana",
     logo: { src: "/img/projects/itc-logo.svg", w: 255.07, h: 79.65 },
-    cta: 3736.43,
-    blocks: layout,
+    cta: 1435.43,
+    blocks: itc,
   },
   {
     slug: "disha-optix-madhyamgram",
     name: "Disha Optix Madhyamgram",
     subtitle: "Social Media Marketing",
     logo: { src: "/img/projects/disha-eye-logo.svg", w: 149.66, h: 79.81 },
-    cta: 3736.43,
-    blocks: layout,
+    cta: 2723,
+    blocks: optix,
   },
 ];
 
