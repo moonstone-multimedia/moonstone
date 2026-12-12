@@ -17,6 +17,6 @@ export const FOLDERS = [13.65, 573.65, 1133.65, 1693.65];
 export const COVERS: Record<string, { w: number; h: number; l: number; t: number }> = {
   "zeiss-vision-center": { w: 158.09, h: 330.14, l: -28.05, t: -113.65 },
   "rare-by-rani": { w: 105.41, h: 100, l: -2.7, t: 0 },
-  "disha-eye-hospitals": { w: 105.41, h: 103.9, l: -2.92, t: -2 },
+  "disha-eye-hospitals": { w: 117.82, h: 102.85, l: -8.91, t: -1.68 },
   itc: { w: 99.96, h: 222.89, l: -0.06, t: -50.19 },
 };
