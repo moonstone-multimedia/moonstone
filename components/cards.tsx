@@ -21,7 +21,7 @@ const CARDS: Card[] = [
   {
     photo: "/img/card-moonstoned.png",
     color: "/img/card-moonstoned-color.png",
-    title: "Moonstone*d",
+    title: "Moonstone*d (Marketing)",
     href: "/moonstoned",
     text: "A creative agency building brands through strategy and design.",
     logo: "moonstoned",
