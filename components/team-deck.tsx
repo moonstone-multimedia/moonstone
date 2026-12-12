@@ -215,6 +215,12 @@ export function TeamDeck({ flow }: { flow?: boolean }) {
       else scrollTo(0, lockTrigger.start);
       lenis?.stop();
       document.documentElement.style.overflow = "hidden";
+      document.documentElement.style.touchAction = "none";
+      // a phone may still be flinging when this fires: keep putting the page back at the deck while it is held
+      const pin = () => {
+        if (Math.abs(scrollY - lockTrigger.start) > 1) scrollTo(0, lockTrigger.start);
+      };
+      gsap.ticker.add(pin);
       const tl = gsap.timeline({ paused: true });
       for (let k = n - 1; k >= 0; k--) {
         const at = n - 1 - k;
@@ -265,13 +271,15 @@ export function TeamDeck({ flow }: { flow?: boolean }) {
         removeEventListener("wheel", wheel);
         removeEventListener("touchstart", start);
         removeEventListener("touchmove", move);
+        gsap.ticker.remove(pin);
         document.documentElement.style.overflow = "";
+        document.documentElement.style.touchAction = "";
         getLenis()?.start();
         locked = false;
         release = () => {};
       };
     };
-    const lockTrigger = ScrollTrigger.create({ trigger: el, start: "center center", end: "+=1", onEnterBack: lock });
+    const lockTrigger = ScrollTrigger.create({ trigger: el, start: "top top+=24", end: "+=1", onEnterBack: lock });
     const back = ScrollTrigger.create({ trigger: el, start: "top bottom", end: "bottom top", onLeaveBack: reset });
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
