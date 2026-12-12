@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { u, unit } from "@/lib/lenis";
-import { ORBIT_OFF, ORBIT_SCROLL } from "@/lib/orbit";
+import { ORBIT_ANGLES as ANGLES, ORBIT_HOLD as HOLD, ORBIT_OFF, ORBIT_SCROLL, ORBIT_STEP as STEP, ORBIT_TEXT, orbitSteps } from "@/lib/orbit";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,18 +13,14 @@ gsap.registerPlugin(ScrollTrigger);
 const DIM = { left: 424, top: 216, size: 592 };
 const AWAKE = { left: 554, top: 346, size: 332 };
 const TEX_RATIO = 1024 / 313; // both moon textures
-const STEP = 4; // seconds each change takes (Figma smart animate)
-const HOLD = 2; // units a caption rests before the next step (not in Figma)
-// Dot angle on the 718 ring (CSS degrees). Four steps add up to one full turn, so the loop is seamless.
-const ANGLES = [-177.02, -87.02, 2.98, 92.98, 182.98];
-const PAN = 100 / 12; // % of the 3-copy texture strip per step (a quarter of one texture width)
-
-const CAPTIONS = [
-  { word: "Cooking Up", rest: " Live Experiences", body: ["We don’t just put artists on a stage.", "We create reasons for them to share one."], left: 86.82, top: 117.78, width: 460, align: "left" },
-  { word: "Marketing", rest: " the Future", body: ["Culture first.", "Strategy always."], left: 915.35, top: 117.78, width: 442, align: "right" },
-  { word: "Keeping", rest: " Everyone in the Loop", body: ["No guessing games.", "Just good communication."], left: 915.35, top: 720, width: 442, align: "right" },
-  { word: "Local Frequencies.", rest: " Global Ears.", body: ["A sound of our own.", "A world waiting to hear it."], left: 86.47, top: 720, width: 460, align: "left" },
+// where each caption sits on the 1440 x 1024 stage (the words are shared with the phone stage)
+const POS = [
+  { left: 86.82, top: 117.78, width: 460, align: "left" },
+  { left: 915.35, top: 117.78, width: 442, align: "right" },
+  { left: 915.35, top: 720, width: 442, align: "right" },
+  { left: 86.47, top: 720, width: 460, align: "left" },
 ] as const;
+const CAPTIONS = ORBIT_TEXT.map((t, i) => ({ ...t, ...POS[i] }));
 
 const RINGS = [
   { d: 717.6, o: 1 },
@@ -80,16 +76,7 @@ export function OrbitStage() {
       .fromTo(caps.current[0], { opacity: 0 }, { opacity: 1, duration: 1, ease: "power1.inOut" }, STEP - 1);
 
     // 2) then 1 -> 2 -> 3 -> 4 -> 1 forever; every step turns the moon, moves the dot and swaps the caption
-    const steps = gsap.timeline({ defaults: { immediateRender: false } });
-    for (let i = 0; i < CAPTIONS.length - 1; i++) {
-      const at = i * (HOLD + STEP);
-      steps
-        .fromTo(strip.current, { xPercent: -PAN * i }, { xPercent: -PAN * (i + 1), duration: STEP, ease: "power2.inOut" }, at)
-        .fromTo(dot.current, { rotation: ANGLES[i] }, { rotation: ANGLES[i + 1], duration: STEP, ease: "power2.inOut" }, at)
-        .fromTo(caps.current[i], { opacity: 1 }, { opacity: 0, duration: 1, ease: "power1.in" }, at)
-        .fromTo(caps.current[i + 1], { opacity: 0 }, { opacity: 1, duration: 1, ease: "power1.out" }, at + STEP - 1);
-    }
-    steps.to({}, { duration: HOLD }); // the last caption rests before the lock ends
+    const steps = orbitSteps(strip.current!, dot.current!, caps.current);
 
     // the stage is stuck (CSS) from the start; the timeline follows the scroll both ways
     const master = gsap.timeline({
