@@ -7,8 +7,8 @@ import { COVERS, FOLDERS } from "@/lib/moonstoned";
 import { u } from "@/lib/lenis";
 import { PROJECTS, type Project } from "@/lib/projects";
 
-// Figma "projects": five folders, one per project (click opens it); the arrow slides them 1373.65 left (smart animate "Slow", 2.08s) and flips; hovering a folder turns it crimson and lifts the photo (1.25s).
-const SLIDE = 1373.65;
+// Figma "projects": four folders, one per project (click opens it); the arrow slides them left (until the last one ends at the page edge) (smart animate "Slow", 2.08s) and flips; hovering a folder turns it crimson and lifts the photo (1.25s).
+const SLIDE = FOLDERS[FOLDERS.length - 1] + 560 - 1440; // the row slides until the last folder ends at the page edge
 const mix = (a: number, b: number) => `calc(var(--u) * (${a} + ${b - a} * var(--p)))`;
 
 const WIN = { w: 454.173, h: 318.498 }; // the photo window at rest
