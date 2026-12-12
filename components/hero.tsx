@@ -24,37 +24,41 @@ export function Hero() {
   const box1 = useRef<HTMLDivElement>(null);
   const box2 = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
-  const dot = useRef<HTMLDivElement>(null);
   // with a mouse the "ideas in action" card is the cursor (fixed, follows the pointer); without one it stays centred
   const mouse = useSyncExternalStore(subscribeMouse, hasMouse, () => false);
 
   useEffect(() => {
     if (!mouse) return;
     const el = card.current!;
-    const dotEl = dot.current!;
     gsap.set(el, { x: innerWidth / 2, y: innerHeight / 2 });
-    gsap.set(dotEl, { x: innerWidth / 2, y: innerHeight / 2, xPercent: -50, yPercent: -50, scale: 0 });
     const mx = gsap.quickTo(el, "x", { duration: 0.35, ease: "power3.out" });
     const my = gsap.quickTo(el, "y", { duration: 0.35, ease: "power3.out" });
-    const dx = gsap.quickTo(dotEl, "x", { duration: 0.35, ease: "power3.out" });
-    const dy = gsap.quickTo(dotEl, "y", { duration: 0.35, ease: "power3.out" });
-    // on the navbar (logo, menu, pill: the hero itself has no links or buttons) the card shrinks into the pointer and a dot grows; back on the hero the dot shrinks and the card grows back
+    // The card is a rectangle centred on the pointer; its clip-path closes in and rounds off into a ball over the navbar, and opens back out on the hero (one element, 450ms expo-out like afashions.net).
+    const BALL = "inset(-7px -7px -7px -7px round 7px)";
+    const open = () => {
+      const boxes = Array.from(el.children, (c) => c as HTMLElement);
+      const w = Math.max(...boxes.map((b) => b.offsetWidth)) / 2;
+      const h = Math.max(...boxes.map((b) => b.offsetHeight)) / 2;
+      return `inset(${-h}px ${-w}px ${-h}px ${-w}px round 0px)`;
+    };
+    gsap.set(el, { clipPath: open() });
     let over = false;
     let away: boolean | null = null;
     const show = (on: boolean) => {
       if (on === over) return;
       over = on;
-      // kill the pending scale tweens first (a delayed one would otherwise start later and win), leaving the opacity tween alone
-      gsap.killTweensOf([el, dotEl], "scale");
-      // one morph, 450ms expo-out both ways (afashions.net: cubic-bezier(0.22, 1, 0.36, 1))
-      gsap.to(el, { scale: on ? 0 : 1, duration: 0.45, ease: "expo.out" });
-      gsap.to(dotEl, { scale: on ? 1 : 0, duration: 0.45, ease: "expo.out" });
+      gsap.killTweensOf(el, "clipPath"); // not the opacity tween of the scroll check
+      gsap.to(el.querySelectorAll(".bg-white span"), { opacity: on ? 0 : 1, duration: on ? 0.2 : 0.3, overwrite: true }); // the ball is plain white, no half a letter in it
+      if (on) {
+        gsap.set(el, { zIndex: 100 }); // above the navbar while it is a ball
+        gsap.to(el, { clipPath: BALL, duration: 0.45, ease: "expo.out" });
+      } else {
+        gsap.to(el, { clipPath: open(), duration: 0.45, ease: "expo.out", onComplete: () => void gsap.set(el, { zIndex: 40 }) });
+      }
     };
     const move = (e: PointerEvent) => {
       mx(e.clientX);
       my(e.clientY);
-      dx(e.clientX);
-      dy(e.clientY);
       const band = document.querySelector("[data-nav]")?.getBoundingClientRect().bottom ?? 0; // the whole navbar strip, not only its links
       show(!away && (e.clientY < band || !!(e.target as Element).closest("a, button, nav")));
     };
@@ -180,7 +184,6 @@ export function Hero() {
           </div>
         ))}
       </div>
-      {mouse && <div ref={dot} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[100] size-3.5 rounded-full bg-white mix-blend-difference" />}
-    </section>
+          </section>
   );
 }
