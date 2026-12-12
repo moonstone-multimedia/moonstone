@@ -58,8 +58,7 @@ const VIDEO = "https://drive.google.com/file/d/16_2fm29rVXFMq02BbnZcdxVdSA1iKpQu
 const voice: Block[] = [
   { t: "img", src: "/img/projects/disha-eye-hospitals/voice-of-sight.webp", x: 492.89, y: 453.64, w: 887.35, h: 498.79 },
   { t: "link", x: 494.93, y: 966.21, href: VIDEO },
-  { t: "text", x: 494.93, y: 1052.44, w: 885.31 },
-  { t: "link", x: 495, y: 1190, href: VIDEO },
+  { t: "text", x: 494.93, y: 1052.44, w: 885.31, text: "The idea behind Specsmart’s digital presence was simple: to make affordable eyewear aspirational. From developing a focused content strategy to curating shoots, the creative direction centred around the brand’s everyday audience. Through photography, social media content and digital advertisements, the objective was to establish Specsmart as a trusted destination for accessible eyewear and reinforce the idea that good style doesn’t need a premium price tag." },
 ];
 
 /** Figma 152:27773: the text sits beside the photo. */
