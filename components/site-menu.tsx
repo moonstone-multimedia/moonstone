@@ -104,7 +104,7 @@ export function SiteMenu() {
       ref={box}
       data-nav
       data-open={phase !== "closed" ? "" : undefined}
-      className={`${GLASS} !block overflow-hidden max-lg:[--u:1.15px] max-lg:top-4! max-lg:right-5!`}
+      className={`${GLASS} !block overflow-hidden max-lg:[--u:1.15px] max-lg:top-4! max-lg:right-5! max-lg:bg-black/70 max-lg:backdrop-blur-xl! max-lg:mix-blend-normal! pointer-coarse:bg-black/70 pointer-coarse:backdrop-blur-xl! pointer-coarse:mix-blend-normal!`} // phones and tablets: dark and blurred, so the links read over any photo
       style={{
         top: u(30),
         right: u(30),
