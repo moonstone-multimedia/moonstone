@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { page, pageGraph, pageMetadata } from "@/lib/seo";
 import { DesktopOnly } from "@/components/desktop-only";
+import { ScrollHint } from "@/components/scroll-hint";
 import { HowMobile } from "@/components/mobile/how";
 import { AboutCta } from "@/components/about-cta";
 import { HowProgress } from "@/components/how-progress";
@@ -42,6 +43,7 @@ export default function Page() {
       </div>
       </DesktopOnly>
       <HowMobile />
+      <ScrollHint />
     </main>
   );
 }
