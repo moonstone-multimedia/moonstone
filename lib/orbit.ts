@@ -38,3 +38,6 @@ export function orbitSteps(strip: HTMLElement, dot: HTMLElement, caps: HTMLEleme
   steps.to({}, { duration: ORBIT_HOLD }); // the last caption rests before the lock ends
   return steps;
 }
+
+/** Scroll distance (px) the phone and tablet moon stays locked for. */
+export const MOBILE_ORBIT_SCROLL = 3000;
