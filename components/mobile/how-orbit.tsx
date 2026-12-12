@@ -15,7 +15,6 @@ const RINGS = [
   { k: 2.4, o: 0.5 },
   { k: 3.3, o: 0.25 },
 ];
-const OFF = "inset 0 0 0px 0px rgba(24,24,24,0)";
 
 // the four corners, as on desktop: 1 top-left, 2 top-right, 3 bottom-right, 4 bottom-left; the top ones clear the header
 const SPOT = [
@@ -34,6 +33,7 @@ export function HowOrbit() {
   const track = useRef<HTMLDivElement>(null);
   const moon = useRef<HTMLDivElement>(null);
   const dim = useRef<HTMLDivElement>(null);
+  const shade = useRef<HTMLDivElement>(null);
   const bright = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const glow = useRef<HTMLDivElement>(null);
@@ -44,23 +44,23 @@ export function HowOrbit() {
   useEffect(() => {
     if (desktop) return; // hidden on desktop widths, which have their own stage
     const centre = { xPercent: -50, yPercent: -50 };
-    const shadow = () => `inset 0 0 ${moon.current!.offsetWidth * 0.15}px ${moon.current!.offsetWidth * 0.009}px rgba(24,24,24,1)`;
     gsap.set([moon.current, glow.current, dot.current], centre);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       // no lock: the awake moon with its first caption
       track.current!.style.height = "100svh";
-      gsap.set(moon.current, { scale: 1, boxShadow: shadow() });
+      gsap.set(moon.current, { scale: 1 });
       gsap.set([dim.current], { opacity: 0 });
-      gsap.set([glow.current, bright.current, rings.current, dot.current, caps.current[0]], { opacity: 1 });
+      gsap.set([shade.current, glow.current, bright.current, rings.current, dot.current, caps.current[0]], { opacity: 1 });
       gsap.set(dot.current, { rotation: ORBIT_ANGLES[0] });
       return;
     }
 
     // wake: the dim big moon shrinks into place, brightens, the rings and the dot appear, the first caption comes in
-    gsap.set(moon.current, { scale: DIM_SCALE, boxShadow: OFF });
+    gsap.set(moon.current, { scale: DIM_SCALE });
     const wake = gsap
       .timeline({ defaults: { duration: ORBIT_STEP, ease: "power2.inOut" } })
-      .fromTo(moon.current, { scale: DIM_SCALE, boxShadow: OFF }, { scale: 1, boxShadow: shadow }, 0)
+      .fromTo(moon.current, { scale: DIM_SCALE }, { scale: 1 }, 0)
+      .fromTo(shade.current, { opacity: 0 }, { opacity: 1 }, 0)
       .fromTo(dim.current, { opacity: 1 }, { opacity: 0 }, 0)
       .fromTo(glow.current, { opacity: 0 }, { opacity: 1 }, 0)
       .fromTo(bright.current, { opacity: 0 }, { opacity: 1 }, 0)
@@ -69,13 +69,13 @@ export function HowOrbit() {
       .fromTo(caps.current[0], { opacity: 0 }, { opacity: 1, duration: 1, ease: "power1.inOut" }, ORBIT_STEP - 1);
 
     const master = gsap.timeline({
-      scrollTrigger: { trigger: track.current, start: "top top", end: `+=${MOBILE_ORBIT_SCROLL}`, scrub: 0.6, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: track.current, start: "top top", end: `+=${MOBILE_ORBIT_SCROLL}`, scrub: 0.35, invalidateOnRefresh: true },
     });
     master.add(wake).add(orbitSteps(strip.current!, dot.current!, caps.current), `>+${ORBIT_HOLD}`);
     return () => {
       master.scrollTrigger?.kill();
       master.kill();
-      gsap.set([moon.current, glow.current, dot.current, dim.current, bright.current, rings.current, ...caps.current], { clearProps: "all" });
+      gsap.set([moon.current, shade.current, glow.current, dot.current, dim.current, bright.current, rings.current, ...caps.current], { clearProps: "all" });
     };
   }, [desktop]);
 
@@ -87,7 +87,7 @@ export function HowOrbit() {
         {/* the outer rings fade out under the header */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[8svh]" style={{ background: "linear-gradient(to bottom, #0a0a0a 65%, rgba(10,10,10,0) 100%)" }} />
 
-        <div ref={rings} aria-hidden className="pointer-events-none absolute inset-0" style={{ opacity: 0 }}>
+        <div ref={rings} aria-hidden className="pointer-events-none absolute inset-0" style={{ opacity: 0, willChange: "opacity" }}>
           {RINGS.map((r) => (
             <span
               key={r.k}
@@ -106,21 +106,24 @@ export function HowOrbit() {
             width: ring(2.2),
             height: ring(2.2),
             opacity: 0,
+            willChange: "opacity",
             background: "radial-gradient(circle closest-side, rgba(93,93,93,0.6) 45%, rgba(93,93,93,0.25) 70%, rgba(93,93,93,0) 100%)",
           }}
         />
 
         {/* the moon: a circle with a texture strip that pans sideways as it "rotates" */}
-        <div ref={moon} aria-hidden className="absolute left-1/2 top-1/2 overflow-hidden rounded-full" style={{ width: "var(--m)", height: "var(--m)" }}>
-          <div ref={dim} className="absolute inset-0">
+        <div ref={moon} aria-hidden className="absolute left-1/2 top-1/2 overflow-hidden rounded-full" style={{ width: "var(--m)", height: "var(--m)", willChange: "transform" }}>
+          {/* the dark rim sits under the textures, as the old box-shadow did: drawn once, only its opacity moves */}
+          <div ref={shade} className="absolute inset-0 rounded-full" style={{ opacity: 0, boxShadow: "inset 0 0 calc(var(--m) * 0.15) calc(var(--m) * 0.009) rgb(24,24,24)" }} />
+          <div ref={dim} className="absolute inset-0" style={{ willChange: "opacity" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/moon-dim.png" alt="" className="absolute left-0 top-0 h-full max-w-none rotate-180" style={{ aspectRatio: TEX_RATIO }} />
+            <img src="/img/moon-dim.png" alt="" decoding="async" className="absolute left-0 top-0 h-full max-w-none rotate-180" style={{ aspectRatio: TEX_RATIO }} />
           </div>
-          <div ref={bright} className="absolute inset-0" style={{ opacity: 0 }}>
-            <div ref={strip} className="absolute left-0 top-0 flex h-full" style={{ aspectRatio: TEX_RATIO * 3 }}>
+          <div ref={bright} className="absolute inset-0" style={{ opacity: 0, willChange: "opacity" }}>
+            <div ref={strip} className="absolute left-0 top-0 flex h-full" style={{ aspectRatio: TEX_RATIO * 3, willChange: "transform" }}>
               {[0, 1, 2].map((i) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src="/img/moon-bright.png" alt="" className="block h-full w-1/3 max-w-none rotate-180" />
+                <img key={i} src="/img/moon-bright.png" alt="" decoding="async" className="block h-full w-1/3 max-w-none rotate-180" />
               ))}
             </div>
             <div className="absolute inset-0" style={{ background: "rgba(10,10,10,0.2)" }} />
@@ -128,7 +131,7 @@ export function HowOrbit() {
         </div>
 
         {/* the dot circling the first ring (a square wrapper turned around the centre) */}
-        <div ref={dot} aria-hidden className="pointer-events-none absolute left-1/2 top-1/2" style={{ width: ring(1.55 * 1.0264), height: ring(1.55 * 1.0264), opacity: 0 }}>
+        <div ref={dot} aria-hidden className="pointer-events-none absolute left-1/2 top-1/2" style={{ width: ring(1.55 * 1.0264), height: ring(1.55 * 1.0264), opacity: 0, willChange: "transform" }}>
           <span className="absolute rounded-full bg-white" style={{ left: "51.22%", top: "97.17%", width: "2.84%", height: "2.83%" }} />
         </div>
 
@@ -139,7 +142,7 @@ export function HowOrbit() {
               if (el) caps.current[i] = el;
             }}
             className={`absolute w-[min(420px,calc(100vw-40px))] landscape:w-[calc(50vw-var(--m)/2-36px)] ${SPOT[i]}`}
-            style={{ opacity: 0 }}
+            style={{ opacity: 0, willChange: "opacity" }}
           >
             <p className="text-[22px] leading-[1.25]">
               <b className="font-bold italic">{c.word}</b>
