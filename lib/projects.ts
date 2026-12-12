@@ -53,22 +53,14 @@ const rare: Block[] = [
   { t: "img", src: `${R}/1723.webp`, x: 492.89, y: 2102.43, w: 887.35, h: 322.22 },
 ];
 
-const VIDEO = "https://drive.google.com/file/d/16_2fm29rVXFMq02BbnZcdxVdSA1iKpQu/view?usp=sharing";
-/** Figma 152:27430. */
-const voice: Block[] = [
-  { t: "img", src: "/img/projects/disha-eye-hospitals/voice-of-sight.webp", x: 492.89, y: 453.64, w: 887.35, h: 498.79 },
-  { t: "link", x: 494.93, y: 966.21, href: VIDEO },
-  { t: "text", x: 494.93, y: 1052.44, w: 885.31, text: "The idea behind Specsmart’s digital presence was simple: to make affordable eyewear aspirational. From developing a focused content strategy to curating shoots, the creative direction centred around the brand’s everyday audience. Through photography, social media content and digital advertisements, the objective was to establish Specsmart as a trusted destination for accessible eyewear and reinforce the idea that good style doesn’t need a premium price tag." },
-];
-
 /** Figma 152:27773: the text sits beside the photo. */
 const itc: Block[] = [
   { t: "img", src: "/img/projects/itc/avartana.webp", x: 492.89, y: 453.64, w: 418.1, h: 742.86 },
   { t: "text", x: 955.39, y: 453.64, w: 424.61, text: "To celebrate four years of Avartana at ITC Royal Bengal, the team approached us to create a digital film that captured the restaurant’s distinctive culinary philosophy and personality. Through creative direction and videography, the anniversary narrative was brought to life with a playful approach to storytelling, balancing Avartana’s refined dining experience with warmth, wit and character." },
 ];
 
-const O = "/img/projects/disha-optix-madhyamgram";
-/** Figma 152:27599. */
+const O = "/img/projects/disha-eye-hospitals";
+/** Figma 152:27599 (Disha Eye Hospitals shows the work that was Disha Optix's). */
 const optix: Block[] = [
   { t: "img", src: `${O}/1801.webp`, x: 492.89, y: 454.22, w: 515.23, h: 342.77 },
   { t: "img", src: `${O}/2223.webp`, x: 1018.26, y: 454.21, w: 361.98, h: 695.55 },
@@ -104,10 +96,10 @@ export const PROJECTS: Project[] = [
   {
     slug: "disha-eye-hospitals",
     name: "Disha Eye Hospitals",
-    subtitle: "Voice of Sight - Documentary",
+    subtitle: "Social Media Marketing",
     logo: { src: "/img/projects/disha-eye-logo.svg", w: 149.66, h: 79.81 },
-    cta: 1435.43,
-    blocks: voice,
+    cta: 2723,
+    blocks: optix,
   },
   {
     slug: "itc",
@@ -116,14 +108,6 @@ export const PROJECTS: Project[] = [
     logo: { src: "/img/projects/itc-logo.svg", w: 255.07, h: 79.65 },
     cta: 1435.43,
     blocks: itc,
-  },
-  {
-    slug: "disha-optix-madhyamgram",
-    name: "Disha Optix Madhyamgram",
-    subtitle: "Social Media Marketing",
-    logo: { src: "/img/projects/disha-eye-logo.svg", w: 149.66, h: 79.81 },
-    cta: 2723,
-    blocks: optix,
   },
 ];
 

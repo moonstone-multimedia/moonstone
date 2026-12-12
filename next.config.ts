@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/services", destination: "/moonstoned#services", permanent: false },
       { source: "/faq", destination: "/contact#faq", permanent: false },
+      { source: "/moonstoned/projects/disha-optix-madhyamgram", destination: "/moonstoned/projects/disha-eye-hospitals", permanent: true }, // its work moved to Disha Eye Hospitals
     ];
   },
   // the hidden /meow page: noindex in the HTTP header too, on top of its page metadata
