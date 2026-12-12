@@ -24,6 +24,7 @@ export function Hero() {
   const box1 = useRef<HTMLDivElement>(null);
   const box2 = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
+  const plate = useRef<HTMLDivElement>(null);
   // with a mouse the "ideas in action" card is the cursor (fixed, follows the pointer); without one it stays centred
   const mouse = useSyncExternalStore(subscribeMouse, hasMouse, () => false);
 
@@ -36,9 +37,10 @@ export function Hero() {
     // The card is a rectangle centred on the pointer; its clip-path closes in and rounds off into a ball over the navbar, and opens back out on the hero (one element, 450ms expo-out like afashions.net).
     const BALL = "inset(-7px -7px -7px -7px round 7px)";
     const open = () => {
-      const boxes = Array.from(el.children, (c) => c as HTMLElement);
+      const boxes = Array.from(el.children, (c) => c as HTMLElement).filter((c) => c !== plate.current);
       const w = Math.max(...boxes.map((b) => b.offsetWidth)) / 2;
       const h = Math.max(...boxes.map((b) => b.offsetHeight)) / 2;
+      gsap.set(plate.current, { width: 2 * w, height: 2 * h });
       return `inset(${-h}px ${-w}px ${-h}px ${-w}px round 0px)`;
     };
     gsap.set(el, { clipPath: open() });
@@ -48,6 +50,8 @@ export function Hero() {
       if (on === over) return;
       over = on;
       gsap.killTweensOf(el, "clipPath"); // not the opacity tween of the scroll check
+      // a white plate behind the captions keeps the ball solid while a caption is mid-wipe (the wipe leaves no white under the pointer)
+      gsap.to(plate.current, { opacity: on ? 1 : 0, duration: on ? 0.12 : 0.25, overwrite: true });
       gsap.to(el.querySelectorAll(".bg-white span"), { opacity: on ? 0 : 1, duration: on ? 0.2 : 0.3, overwrite: true }); // the ball is plain white, no half a letter in it
       if (on) {
         gsap.set(el, { zIndex: 100 }); // above the navbar while it is a ball
@@ -166,6 +170,7 @@ export function Hero() {
         ref={card}
         className={`pointer-events-none ${mouse ? "fixed left-0 top-0 z-40" : "absolute left-1/2 top-1/2"}`}
       >
+        <div ref={plate} aria-hidden className="pointer-events-none absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 bg-white opacity-0" />
         {(
           [
             [box1, "culture in motion"],
