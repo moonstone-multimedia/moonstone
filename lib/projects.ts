@@ -64,7 +64,7 @@ const voice: Block[] = [
 /** Figma 152:27773: the text sits beside the photo. */
 const itc: Block[] = [
   { t: "img", src: "/img/projects/itc/avartana.webp", x: 492.89, y: 453.64, w: 418.1, h: 742.86 },
-  { t: "text", x: 955.39, y: 453.64, w: 424.61 },
+  { t: "text", x: 955.39, y: 453.64, w: 424.61, text: "To celebrate four years of Avartana at ITC Royal Bengal, the team approached us to create a digital film that captured the restaurant’s distinctive culinary philosophy and personality. Through creative direction and videography, the anniversary narrative was brought to life with a playful approach to storytelling, balancing Avartana’s refined dining experience with warmth, wit and character." },
 ];
 
 const O = "/img/projects/disha-optix-madhyamgram";
