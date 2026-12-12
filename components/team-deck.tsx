@@ -35,6 +35,7 @@ const Face = ({ s, name, role, photo, size, dim }: { s: number; name: string; ro
       <Image
         src={photo}
         alt=""
+        draggable={false} // a mouse drag on the photo would start the browser's image drag and cancel the swipe
         width={748}
         height={938}
         className="absolute bg-[#c4c4c4] object-cover"
@@ -142,6 +143,8 @@ export function TeamDeck({ flow }: { flow?: boolean }) {
 
     // touch: drag the top card; release past a quarter of its width (or a flick) to send it off that way
     let top = 0;
+    const dirs: number[] = []; // which way each swiped card left, so it comes back from that side
+    let locked = false; // while the swiped cards are dealt back by scrolling, the page is held at the deck
     let drag: { id: number; x0: number; t0: number; dx: number } | null = null;
     const reach = () => 600 * unit();
     const place = (c: HTMLElement, dx: number) => {
@@ -155,7 +158,7 @@ export function TeamDeck({ flow }: { flow?: boolean }) {
     };
     const down = (e: PointerEvent) => {
       const c = cards[top];
-      if (top >= cards.length - 1 || !c.contains(e.target as Node)) return;
+      if (locked || top >= cards.length - 1 || !c.contains(e.target as Node)) return;
       gsap.killTweensOf(c);
       dragged.current = false;
       drag = { id: e.pointerId, x0: e.clientX, t0: performance.now(), dx: 0 };
@@ -179,6 +182,7 @@ export function TeamDeck({ flow }: { flow?: boolean }) {
           duration: 0.5,
           ease: "power2.out",
         });
+        dirs[top] = Math.sign(dx);
         top++;
         gsap.to(texts[top], { opacity: 1, duration: 0.5 });
         if (top >= 4) gsap.to(ghosts[top - 4], { opacity: 0, duration: 0.5 });
@@ -186,22 +190,96 @@ export function TeamDeck({ flow }: { flow?: boolean }) {
         gsap.to(c, { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.3, ease: "power2.out" });
       }
     };
-    // scrolling back up to the deck (or above it) deals every card back onto the stack
+    // scrolling up past the whole deck deals every card back at once
     const reset = () => {
       drag = null;
       if (!top) return;
       top = 0;
+      dirs.length = 0;
       gsap.killTweensOf([...cards, ...ghosts, ...texts]);
       gsap.to(cards, { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out", stagger: 0.05 });
       gsap.to(texts, { opacity: (i) => (i ? 0 : 1), duration: 0.4 });
       gsap.to(ghosts, { opacity: 0.18, duration: 0.4 });
     };
-    const back = ScrollTrigger.create({ trigger: el, start: "top bottom", end: "bottom top", onEnterBack: reset, onLeaveBack: reset });
+
+    // Coming back up to the deck after swiping some cards: the page is held at the deck and exactly those cards return one by one,
+    // the last one swiped first, driven by the scroll (up deals them back, down sends them off again). When the last one is home
+    // (or you scroll back down with them still away) the page is let go.
+    let release = () => {};
+    const lock = () => {
+      if (locked || !top) return;
+      locked = true;
+      const n = top;
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(lockTrigger.start, { immediate: true, force: true });
+      else scrollTo(0, lockTrigger.start);
+      lenis?.stop();
+      document.documentElement.style.overflow = "hidden";
+      const tl = gsap.timeline({ paused: true });
+      for (let k = n - 1; k >= 0; k--) {
+        const at = n - 1 - k;
+        const dir = dirs[k] || 1;
+        tl.fromTo(cards[k], { x: dir * EXIT.x * unit(), y: EXIT.y * unit(), scale: EXIT.scale, rotation: dir * EXIT.rot }, { x: 0, y: 0, scale: 1, rotation: 0, duration: 1, ease: "power2.out" }, at);
+        tl.to(texts[k + 1], { opacity: 0, duration: 1 }, at);
+        if (k >= 3 && ghosts[k - 3]) tl.to(ghosts[k - 3], { opacity: 0.18, duration: 1 }, at);
+      }
+      const step = Math.max(220, innerHeight * 0.4); // px of scroll per card
+      let q = 0;
+      let done = false;
+      const advance = (d: number) => {
+        // d > 0: scrolling up
+        if (done) return;
+        q = Math.min(1, Math.max(0, q + d / step / n));
+        gsap.to(tl, {
+          progress: q,
+          duration: 0.3,
+          ease: "power1.out",
+          overwrite: true,
+          onComplete: () => {
+            if (q >= 1) {
+              top = 0;
+              dirs.length = 0;
+              release();
+            }
+          },
+        });
+        if (q >= 1) done = true; // let the last card land, then release
+        else if (q <= 0 && d < 0) release(); // scrolling back down with every card still away
+      };
+      const wheel = (e: WheelEvent) => {
+        e.preventDefault();
+        advance(-e.deltaY * (e.deltaMode === 1 ? 16 : 1));
+      };
+      let y0 = 0;
+      const start = (e: TouchEvent) => void (y0 = e.touches[0].clientY);
+      const move = (e: TouchEvent) => {
+        e.preventDefault();
+        const y = e.touches[0].clientY;
+        advance(y - y0);
+        y0 = y;
+      };
+      addEventListener("wheel", wheel, { passive: false });
+      addEventListener("touchstart", start, { passive: true });
+      addEventListener("touchmove", move, { passive: false });
+      release = () => {
+        removeEventListener("wheel", wheel);
+        removeEventListener("touchstart", start);
+        removeEventListener("touchmove", move);
+        document.documentElement.style.overflow = "";
+        getLenis()?.start();
+        locked = false;
+        release = () => {};
+      };
+    };
+    const lockTrigger = ScrollTrigger.create({ trigger: el, start: "center center", end: "+=1", onEnterBack: lock });
+    const back = ScrollTrigger.create({ trigger: el, start: "top bottom", end: "bottom top", onLeaveBack: reset });
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", up);
     el.addEventListener("pointercancel", up);
     return () => {
+      release();
+      lockTrigger.kill();
       back.kill();
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("pointermove", move);
