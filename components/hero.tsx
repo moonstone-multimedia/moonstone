@@ -25,8 +25,8 @@ export function Hero() {
   const box2 = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const plate = useRef<HTMLDivElement>(null);
-  // once the card has been a ball over the navbar, the intro captions jump to their end ("ideas in action"); `jump` is set by the intro effect
-  const skip = useRef({ visited: false, jump: () => {} });
+  // a visit to the navbar after the captions have started (card turned ball) jumps them to their end ("ideas in action"); before that it changes nothing, so "culture in motion" still plays. `jump` is set by the intro effect
+  const skip = useRef({ jump: () => {} });
   // with a mouse the "ideas in action" card is the cursor (fixed, follows the pointer); without one it stays centred
   const mouse = useSyncExternalStore(subscribeMouse, hasMouse, () => false);
 
@@ -53,7 +53,6 @@ export function Hero() {
       over = on;
       gsap.killTweensOf(el, "clipPath"); // not the opacity tween of the scroll check
       // a white plate behind the captions keeps the ball solid while a caption is mid-wipe (the wipe leaves no white under the pointer)
-      if (on) skip.current.visited = true;
       gsap.to(plate.current, { opacity: on ? 1 : 0, duration: on ? 0.12 : 0.25, overwrite: true, onComplete: on ? () => skip.current.jump() : undefined });
       gsap.to(el.querySelectorAll(".bg-white span"), { opacity: on ? 0 : 1, duration: on ? 0.2 : 0.3, overwrite: true }); // the ball is plain white, no half a letter in it
       if (on) {
@@ -129,7 +128,6 @@ export function Hero() {
       t
         .to(state, { p: 1, duration: 1.4, ease: "power2.in", onUpdate: apply })
         .addLabel("caps")
-        .call(() => skip.current.visited && skip.current.jump(), [], "caps")
         .add(reveal(first), "+=0.1")
         .add(bounceErase(first), "+=1.6")
         .add(reveal(label), "+=0.25");
