@@ -171,3 +171,9 @@ form textarea:-webkit-autofill {
     animation: none;
   }
 }
+
+/* the homepage hero draws its own cursor, so the navbar shows the dot instead of the arrow or hand */
+.hero-cursor a,
+.hero-cursor button {
+  cursor: none;
+}

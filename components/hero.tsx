@@ -24,33 +24,57 @@ export function Hero() {
   const box1 = useRef<HTMLDivElement>(null);
   const box2 = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
+  const dot = useRef<HTMLDivElement>(null);
   // with a mouse the "ideas in action" card is the cursor (fixed, follows the pointer); without one it stays centred
   const mouse = useSyncExternalStore(subscribeMouse, hasMouse, () => false);
 
   useEffect(() => {
     if (!mouse) return;
     const el = card.current!;
+    const dotEl = dot.current!;
     gsap.set(el, { x: innerWidth / 2, y: innerHeight / 2 });
+    gsap.set(dotEl, { x: innerWidth / 2, y: innerHeight / 2, xPercent: -50, yPercent: -50, scale: 0 });
     const mx = gsap.quickTo(el, "x", { duration: 0.35, ease: "power3.out" });
     const my = gsap.quickTo(el, "y", { duration: 0.35, ease: "power3.out" });
+    const dx = gsap.quickTo(dotEl, "x", { duration: 0.35, ease: "power3.out" });
+    const dy = gsap.quickTo(dotEl, "y", { duration: 0.35, ease: "power3.out" });
+    // on the navbar (logo, menu, pill: the hero itself has no links or buttons) the card shrinks into the pointer and a dot grows; back on the hero the dot shrinks and the card grows back
+    let over = false;
+    let away: boolean | null = null;
+    const show = (on: boolean) => {
+      if (on === over) return;
+      over = on;
+      // kill the pending scale tweens first (a delayed one would otherwise start later and win), leaving the opacity tween alone
+      gsap.killTweensOf([el, dotEl], "scale");
+      gsap.to(el, { scale: on ? 0 : 1, duration: on ? 0.25 : 0.4, ease: on ? "power2.in" : "back.out(1.4)" });
+      gsap.to(dotEl, { scale: on ? 1 : 0, duration: on ? 0.3 : 0.2, delay: on ? 0.1 : 0, ease: on ? "back.out(2)" : "power2.in" });
+    };
     const move = (e: PointerEvent) => {
       mx(e.clientX);
       my(e.clientY);
+      dx(e.clientX);
+      dy(e.clientY);
+      show(!away && !!(e.target as Element).closest("a, button, nav"));
     };
+    const leave = () => show(false);
     addEventListener("pointermove", move);
+    document.documentElement.addEventListener("pointerleave", leave);
     // the card belongs to the hero: faded out whenever the page is scrolled down (also when the page loads already scrolled), in again at the top
-    let away: boolean | null = null;
     const check = () => {
       const now = scrollY > 80;
       if (now === away) return;
       const first = away === null;
       away = now;
+      document.documentElement.classList.toggle("hero-cursor", !now);
+      if (now) show(false);
       gsap.to(el, { opacity: now ? 0 : 1, duration: first ? 0 : 0.25 });
     };
     check();
     addEventListener("scroll", check, { passive: true });
     return () => {
       removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", leave);
+      document.documentElement.classList.remove("hero-cursor");
       removeEventListener("scroll", check);
     };
   }, [mouse]);
@@ -154,6 +178,7 @@ export function Hero() {
           </div>
         ))}
       </div>
+      {mouse && <div ref={dot} aria-hidden className="pointer-events-none fixed left-0 top-0 z-40 size-3.5 rounded-full bg-white mix-blend-difference" />}
     </section>
   );
 }
