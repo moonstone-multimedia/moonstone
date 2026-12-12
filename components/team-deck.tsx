@@ -229,17 +229,19 @@ export function TeamDeck({ flow }: { flow?: boolean }) {
         tl.to(texts[k + 1], { opacity: 0, duration: 1 }, at);
         if (k >= 3 && ghosts[k - 3]) tl.to(ghosts[k - 3], { opacity: 0.18, duration: 1 }, at);
       }
-      const step = Math.max(220, innerHeight * 0.4); // px of scroll per card
+      // one scroll gesture (a wheel flick or a swipe) deals back exactly one card; further input waits until it has landed
       let q = 0;
-      let done = false;
-      const advance = (d: number) => {
-        // d > 0: scrolling up
-        if (done) return;
-        q = Math.min(1, Math.max(0, q + d / step / n));
+      let busy = false;
+      const advance = (dir: number) => {
+        // dir > 0: scrolling up
+        if (busy) return;
+        if (dir < 0 && q <= 0) return release(); // scrolling back down with every card still away
+        busy = true;
+        q = Math.min(1, Math.max(0, q + dir / n));
         gsap.to(tl, {
           progress: q,
-          duration: 0.3,
-          ease: "power1.out",
+          duration: 0.55,
+          ease: "power2.out",
           overwrite: true,
           onComplete: () => {
             if (q >= 1) {
@@ -249,25 +251,36 @@ export function TeamDeck({ flow }: { flow?: boolean }) {
             }
           },
         });
-        if (q >= 1) done = true; // let the last card land, then release
-        else if (q <= 0 && d < 0) release(); // scrolling back down with every card still away
+        setTimeout(() => (busy = false), 450);
       };
+      let wheelIdle: ReturnType<typeof setTimeout>;
+      let wheelDone = false; // one card per wheel burst: a trackpad fling sends events for a second or more
       const wheel = (e: WheelEvent) => {
         e.preventDefault();
-        advance(-e.deltaY * (e.deltaMode === 1 ? 16 : 1));
+        clearTimeout(wheelIdle);
+        wheelIdle = setTimeout(() => (wheelDone = false), 120);
+        if (wheelDone || Math.abs(e.deltaY) < 4) return;
+        wheelDone = true;
+        advance(e.deltaY < 0 ? 1 : -1);
       };
       let y0 = 0;
-      const start = (e: TouchEvent) => void (y0 = e.touches[0].clientY);
+      let swiped = false;
+      const start = (e: TouchEvent) => {
+        y0 = e.touches[0].clientY;
+        swiped = false;
+      };
       const move = (e: TouchEvent) => {
         e.preventDefault();
-        const y = e.touches[0].clientY;
-        advance(y - y0);
-        y0 = y;
+        const dy = e.touches[0].clientY - y0;
+        if (swiped || Math.abs(dy) < 24) return;
+        swiped = true;
+        advance(dy > 0 ? 1 : -1); // a finger moving down scrolls the page up
       };
       addEventListener("wheel", wheel, { passive: false });
       addEventListener("touchstart", start, { passive: true });
       addEventListener("touchmove", move, { passive: false });
       release = () => {
+        clearTimeout(wheelIdle);
         removeEventListener("wheel", wheel);
         removeEventListener("touchstart", start);
         removeEventListener("touchmove", move);
