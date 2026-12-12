@@ -43,3 +43,6 @@ next-env.d.ts
 
 # original team photos (large)
 /source-photos
+
+# internship paperwork, kept local
+/internship_report/
