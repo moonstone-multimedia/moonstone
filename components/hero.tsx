@@ -46,15 +46,17 @@ export function Hero() {
       over = on;
       // kill the pending scale tweens first (a delayed one would otherwise start later and win), leaving the opacity tween alone
       gsap.killTweensOf([el, dotEl], "scale");
-      gsap.to(el, { scale: on ? 0 : 1, duration: on ? 0.25 : 0.4, ease: on ? "power2.in" : "back.out(1.4)" });
-      gsap.to(dotEl, { scale: on ? 1 : 0, duration: on ? 0.3 : 0.2, delay: on ? 0.1 : 0, ease: on ? "back.out(2)" : "power2.in" });
+      // one morph, 450ms expo-out both ways (afashions.net: cubic-bezier(0.22, 1, 0.36, 1))
+      gsap.to(el, { scale: on ? 0 : 1, duration: 0.45, ease: "expo.out" });
+      gsap.to(dotEl, { scale: on ? 1 : 0, duration: 0.45, ease: "expo.out" });
     };
     const move = (e: PointerEvent) => {
       mx(e.clientX);
       my(e.clientY);
       dx(e.clientX);
       dy(e.clientY);
-      show(!away && !!(e.target as Element).closest("a, button, nav"));
+      const band = document.querySelector("[data-nav]")?.getBoundingClientRect().bottom ?? 0; // the whole navbar strip, not only its links
+      show(!away && (e.clientY < band || !!(e.target as Element).closest("a, button, nav")));
     };
     const leave = () => show(false);
     addEventListener("pointermove", move);
@@ -178,7 +180,7 @@ export function Hero() {
           </div>
         ))}
       </div>
-      {mouse && <div ref={dot} aria-hidden className="pointer-events-none fixed left-0 top-0 z-40 size-3.5 rounded-full bg-white mix-blend-difference" />}
+      {mouse && <div ref={dot} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[100] size-3.5 rounded-full bg-white mix-blend-difference" />}
     </section>
   );
 }
