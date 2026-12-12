@@ -53,14 +53,6 @@ const rare: Block[] = [
   { t: "img", src: `${R}/1723.webp`, x: 492.89, y: 2102.43, w: 887.35, h: 322.22 },
 ];
 
-const VIDEO = "https://drive.google.com/file/d/16_2fm29rVXFMq02BbnZcdxVdSA1iKpQu/view?usp=sharing";
-/** Figma 152:27430. */
-const voice: Block[] = [
-  { t: "img", src: "/img/projects/disha-eye-hospitals/voice-of-sight.webp", x: 492.89, y: 453.64, w: 887.35, h: 498.79 },
-  { t: "link", x: 494.93, y: 966.21, href: VIDEO },
-  { t: "text", x: 494.93, y: 1052.44, w: 885.31, text: "The idea behind Specsmart’s digital presence was simple: to make affordable eyewear aspirational. From developing a focused content strategy to curating shoots, the creative direction centred around the brand’s everyday audience. Through photography, social media content and digital advertisements, the objective was to establish Specsmart as a trusted destination for accessible eyewear and reinforce the idea that good style doesn’t need a premium price tag." },
-];
-
 /** Figma 152:27773: the text sits beside the photo. */
 const itc: Block[] = [
   { t: "img", src: "/img/projects/itc/avartana.webp", x: 492.89, y: 453.64, w: 418.1, h: 742.86 },
@@ -68,23 +60,17 @@ const itc: Block[] = [
 ];
 
 const O = "/img/projects/disha-eye-hospitals";
-/** Figma 152:27599 (the work that was Disha Optix's), shifted down to sit under the documentary on the Disha Eye Hospitals page. */
-const OPTIX_DY = 1314 - 454.22;
+/** Figma 152:27599: the work that was Disha Optix's, now the Disha Eye Hospitals page. */
 const optixWork: Block[] = [
   { t: "img", src: `${O}/1801.webp`, x: 492.89, y: 454.22, w: 515.23, h: 342.77 },
   { t: "img", src: `${O}/2223.webp`, x: 1018.26, y: 454.21, w: 361.98, h: 695.55 },
   { t: "img", src: `${O}/2409.webp`, x: 492.89, y: 806.95, w: 515.23, h: 342.82 },
-  { t: "text", x: 494.93, y: 1249.76, w: 885.31 },
+  { t: "text", x: 494.93, y: 1249.76, w: 885.31, text: "Our partnership with Disha Optix began right at the start with the launch of their Madhyamgram store. We have documented the brand’s journey from day one, capturing the energy and milestones of the store inauguration, moving into detailed product photography, and continuing our work together through active social media marketing. Every stage has focused on showcasing the clarity, precision, and everyday appeal of their eyewear and optical care, translating in-store experiences into consistent digital storytelling that connects with their audience." },
   { t: "img", src: `${O}/woodwave-1.webp`, x: 492.89, y: 1432.76, w: 289.27, h: 434.8 },
   { t: "img", src: `${O}/1335-1.webp`, x: 791.93, y: 1432.76, w: 289.27, h: 434.8 },
   { t: "img", src: `${O}/1335-2.webp`, x: 1090.97, y: 1432.76, w: 289.27, h: 434.8 },
   { t: "img", src: `${O}/woodwave-2.webp`, x: 492.89, y: 1877.5, w: 438.63, h: 545.41 },
   { t: "img", src: `${O}/specs.webp`, x: 941.52, y: 1877.5, w: 438.72, h: 545.41 },
-];
-const eye: Block[] = [
-  ...voice,
-  { t: "text", x: 494.93, y: 1250, w: 300, text: "Social Media Marketing", heading: true },
-  ...optixWork.map((b) => ({ ...b, y: b.y + OPTIX_DY })),
 ];
 
 const disha = { src: "/img/projects/disha-logo.webp", w: 419.23, h: 81.57 };
@@ -110,10 +96,10 @@ export const PROJECTS: Project[] = [
   {
     slug: "disha-eye-hospitals",
     name: "Disha Eye Hospitals",
-    subtitle: "Voice of Sight - Documentary",
+    subtitle: "Social Media Marketing",
     logo: { src: "/img/projects/disha-eye-logo.svg", w: 149.66, h: 79.81 },
-    cta: 2723 + OPTIX_DY,
-    blocks: eye,
+    cta: 2723,
+    blocks: optixWork,
   },
   {
     slug: "itc",
