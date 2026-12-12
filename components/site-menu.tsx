@@ -104,7 +104,7 @@ export function SiteMenu() {
       ref={box}
       data-nav
       data-open={phase !== "closed" ? "" : undefined}
-      className={`${GLASS} !block overflow-hidden max-lg:[--u:1.15px] max-lg:top-4! max-lg:right-5! max-lg:bg-black/70 max-lg:backdrop-blur-xl! max-lg:mix-blend-normal! pointer-coarse:bg-black/70 pointer-coarse:backdrop-blur-xl! pointer-coarse:mix-blend-normal!`} // phones and tablets: dark and blurred, so the links read over any photo
+      className={`${GLASS} !block overflow-hidden max-lg:[--u:1.15px] max-lg:top-4! max-lg:right-5! max-lg:bg-black/35 max-lg:backdrop-blur-2xl! max-lg:mix-blend-normal! pointer-coarse:bg-black/35 pointer-coarse:backdrop-blur-2xl! pointer-coarse:mix-blend-normal!`} // phones and tablets: heavily blurred frosted glass with a light dark tint (not solid), so the links read over any photo
       style={{
         top: u(30),
         right: u(30),
@@ -145,7 +145,7 @@ export function SiteMenu() {
         id="site-menu-panel"
         ref={panel}
         aria-label="Main menu"
-        className="absolute left-0 top-0"
+        className="absolute left-0 top-0 max-lg:[text-shadow:0_1px_8px_rgba(0,0,0,0.5)] pointer-coarse:[text-shadow:0_1px_8px_rgba(0,0,0,0.5)]"
         style={{ width: u(200), height: u(271), visibility: "hidden", opacity: 0 }}
       >
         <Group rows={PAGES} size={16} pitch={31} top={20} height={104.5} />
