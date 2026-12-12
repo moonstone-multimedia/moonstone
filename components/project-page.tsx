@@ -29,13 +29,14 @@ export function ProjectPage({ project }: { project: Project }) {
 function ProjectDesktop({ project }: { project: Project }) {
   const root = useRef<HTMLElement>(null);
 
-  // the list follows the page, then stops with its last name level with "Link to the video" (or the last block) and scrolls away with the page
+  // the list follows the page, then stops with its last name at the end of the work (the lowest photo, text or link) and scrolls away with the page
   useEffect(() => {
     const lists = document.querySelectorAll<HTMLElement>("[data-plist]");
-    const link = project.blocks.find((b) => b.t === "link") ?? project.blocks.at(-1); // pages without a video link stop at their last block
-    if (!link) return;
     const move = () => {
-      const stop = (link.y - 207.84 - 4 * 34) * unit();
+      const items = root.current?.querySelectorAll<HTMLElement>("[data-rise]");
+      if (!items?.length) return;
+      const end = Math.max(...Array.from(items, (e) => e.offsetTop + e.offsetHeight));
+      const stop = end - (207.84 + PROJECTS.length * 34) * unit();
       const y = -Math.max(0, scrollY - stop);
       lists.forEach((l) => (l.style.transform = `translateY(${y}px)`));
     };
