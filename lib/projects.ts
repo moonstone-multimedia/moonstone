@@ -28,7 +28,7 @@ const layout: Block[] = [
   { t: "img", src: "/img/projects/p1.webp", x: 492.65, y: 454.64, w: 515.23, h: 342.77 },
   { t: "img", src: "/img/projects/p3.webp", x: 1018, y: 455, w: 362, h: 695, crop: { w: 127.74, h: 100.01, l: -16.1, t: -0.01 } },
   { t: "img", src: "/img/projects/p2.webp", x: 493, y: 807, w: 515, h: 343, crop: { w: 100, h: 225.69, l: 0, t: -66.71 } },
-  { t: "text", x: 494.69, y: 1250.19, w: 885.31 },
+  { t: "text", x: 494.69, y: 1250.19, w: 885.31, text: "The 2026 e-commerce campaign takes eyewear beyond the confines of conventional catalogue photography. Drawing inspiration from contemporary fashion editorials, the shoot brings together eclectic styling, distinctive faces and bold compositions. From understated elegance to statement silhouettes, each frame finds its own visual identity, reflecting the versatility of ZEISS Vision Center by Disha’s luxury eyewear collection." },
   { t: "img", src: "/img/projects/p4.webp", x: 493, y: 1424.95, w: 438.37, h: 658.92 },
   { t: "img", src: "/img/projects/p5.webp", x: 941.63, y: 1424.95, w: 438.37, h: 658.92 },
   { t: "img", src: "/img/projects/p9.webp", x: 493, y: 2093.73, w: 214.09, h: 321.81 },
@@ -36,9 +36,9 @@ const layout: Block[] = [
   { t: "img", src: "/img/projects/p7.webp", x: 941.6, y: 2093.73, w: 214.09, h: 321.81 },
   { t: "img", src: "/img/projects/p6.webp", x: 1165.9, y: 2093.73, w: 214.09, h: 321.81 },
   { t: "text", x: 494.69, y: 2524.65, w: 300, text: "Zeiss Anniversary", heading: true, only: "zeiss-vision-center" },
-  { t: "text", x: 494.69, y: 2588.65, w: 885.31 },
+  { t: "text", x: 494.69, y: 2588.65, w: 885.31, text: "Using chess as a metaphor for precision, strategy and personal style, the campaign brings together playful rivalry, editorial fashion and cinematic storytelling. Every move is deliberate, choosing the right eyewear is an expression of intent and character. Set against a vintage-inspired backdrop with rich tones and curated styling, the film positions eyewear as an extension of character, where every frame, much like every move, is a deliberate choice. Conceived as an anniversary campaign, the campaign showcases the versatility of ZEISS Vision Center by Disha’s eyewear collection, celebrating diverse personalities, aesthetics and occasions." },
   { t: "img", src: "/img/projects/video.webp", x: 495, y: 2771.65, w: 885, h: 663.45, crop: { w: 119.7, h: 103.21, l: -9.85, t: -3.16 } },
-  { t: "link", x: 495, y: 3455, href: "https://drive.google.com/file/d/1auvL1gOo_bwRiY_bfjHDnY7LQQY8gsBg/view?usp=sharing" },
+  { t: "link", x: 495, y: 3455, href: "https://www.instagram.com/reel/DSScDizkodY/" },
 ];
 
 const R = "/img/projects/rare-by-rani";
@@ -47,7 +47,7 @@ const rare: Block[] = [
   { t: "img", src: `${R}/1801.webp`, x: 492.89, y: 454.64, w: 515.23, h: 342.77 },
   { t: "img", src: `${R}/2223.webp`, x: 1018.26, y: 454.64, w: 361.98, h: 695.55 },
   { t: "img", src: `${R}/2409.webp`, x: 492.89, y: 807.38, w: 515.23, h: 342.82 },
-  { t: "text", x: 494.93, y: 1250.19, w: 885.31 },
+  { t: "text", x: 494.93, y: 1250.19, w: 885.31, text: "The idea behind the shoot was to capture Rare by Rani’s furniture in a way that felt both aspirational and lived-in. The product photographs focus on the beauty of the wood, the finer design details and how each piece can be styled in an everyday setting. Clean backgrounds with carefully placed accents allow the natural wood grains, craftsmanship and thoughtful design to take centre stage. The shoot also included a personal portfolio of the owner, introducing the face and personality behind the brand." },
   { t: "img", src: `${R}/woodwave-1.webp`, x: 492.89, y: 1433.19, w: 438.63, h: 659.31 },
   { t: "img", src: `${R}/1335.webp`, x: 941.61, y: 1433.19, w: 438.63, h: 659.31 },
   { t: "img", src: `${R}/1723.webp`, x: 492.89, y: 2102.43, w: 887.35, h: 322.22 },
