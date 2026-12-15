@@ -11,7 +11,12 @@ import { u } from "@/lib/lenis";
 /** Figma "cta": the grey box opens with "Let's build something." when the pointer enters it. */
 gsap.registerPlugin(ScrollTrigger);
 
-export function AboutCta({ top = 2796 }: { top?: number }) {
+export function AboutCta({ top = 2796, href = "/contact", children }: { top?: number; href?: string; children?: React.ReactNode }) {
+  const label = children ?? (
+    <>
+      Let’s <em className="font-medium text-crimson">build</em> something.
+    </>
+  );
   const box = useRef<HTMLAnchorElement>(null);
   const small = useRef<HTMLAnchorElement>(null);
   const holder = useRef<HTMLDivElement>(null);
@@ -44,11 +49,9 @@ export function AboutCta({ top = 2796 }: { top?: number }) {
     <>
       {/* phone and tablet: the same grey box that opens over the line, with a press (tap) lift instead of the hover */}
       <div ref={holder} data-cta className="relative bg-white px-5 py-10 md:px-10 lg:hidden" onPointerDown={showSmall}>
-        <Link ref={small} href="/contact" className={`relative block h-[190px] overflow-hidden bg-[#eee] text-black md:h-[260px] ${CTA_TAP}`} style={{ width: 0 }}>
+        <Link ref={small} href={href} className={`relative block h-[190px] overflow-hidden bg-[#eee] text-black md:h-[260px] ${CTA_TAP}`} style={{ width: 0 }}>
           <div className="flex h-full items-center justify-center text-center text-[30px] leading-[36px] md:text-[56px] md:leading-[64px]" style={{ width: "calc(100vw - 40px)" }}>
-            <p>
-              Let’s <em className="font-medium text-crimson">build</em> something.
-            </p>
+            <p>{label}</p>
           </div>
         </Link>
       </div>
@@ -59,11 +62,9 @@ export function AboutCta({ top = 2796 }: { top?: number }) {
       onPointerEnter={show}
       onPointerDown={show}
     >
-      <Link ref={box} href="/contact" className={`absolute left-0 top-0 block h-full overflow-hidden bg-[#eee] text-black ${CTA_HOVER}`} style={{ width: 0 }}>
+      <Link ref={box} href={href} className={`absolute left-0 top-0 block h-full overflow-hidden bg-[#eee] text-black ${CTA_HOVER}`} style={{ width: 0 }}>
         <div className="flex h-full items-center justify-center" style={{ width: u(1320), fontSize: u(80) }}>
-          <p className="whitespace-nowrap">
-            Let’s <em className="font-medium text-crimson">build</em> something.
-          </p>
+          <p className="whitespace-nowrap">{label}</p>
         </div>
       </Link>
     </div>
