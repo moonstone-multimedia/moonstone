@@ -123,17 +123,12 @@ html.lenis body {
   -webkit-mask-composite: xor;
 }
 
-/* thin, translucent scrollbar for the country list */
-.country-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+/* No scrollbars anywhere (scrolling still works with wheel, touch, keys and Lenis) */
+* {
+  scrollbar-width: none;
 }
-.country-scroll::-webkit-scrollbar {
-  width: 4px;
-}
-.country-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.4);
-  border-radius: 2px;
+*::-webkit-scrollbar {
+  display: none;
 }
 
 /* browser autofill (saved emails etc.) must not paint its own light background or dark text on the glass form */

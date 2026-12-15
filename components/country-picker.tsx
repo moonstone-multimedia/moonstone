@@ -135,7 +135,7 @@ export function CountryPicker({ value, onChange }: { value: Country; onChange: (
             className="mx-auto block bg-transparent text-white outline-none placeholder:text-white/60 border-b border-white"
             style={{ width: `calc(100% - ${u(40)})`, margin: `${u(16)} ${u(20)} ${u(6)}`, padding: `0 0 ${u(8)}`, fontSize: u(14) }}
           />
-          <ul id="country-list" ref={list} role="listbox" aria-label="Countries" className="country-scroll overflow-y-auto overscroll-contain" style={{ maxHeight: u(190), marginBottom: u(10) }} data-lenis-prevent>
+          <ul id="country-list" ref={list} role="listbox" aria-label="Countries" className="overflow-y-auto overscroll-contain" style={{ maxHeight: u(190), marginBottom: u(10) }} data-lenis-prevent>
             {shown.map((c, i) => (
               <li
                 key={c.code}
