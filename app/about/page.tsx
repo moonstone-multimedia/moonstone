@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { LoopVideo } from "@/components/loop-video";
 import { JsonLd } from "@/components/json-ld";
 import { page, pageGraph, pageMetadata } from "@/lib/seo";
 import { DesktopOnly } from "@/components/desktop-only";
 import { AboutMobile } from "@/components/mobile/about";
-import { AboutCaption } from "@/components/about-caption";
+import { AboutHero } from "@/components/about-hero";
 import { AboutCta } from "@/components/about-cta";
 import { AboutIntent } from "@/components/about-intent";
 import { TeamBios } from "@/components/team-bios";
@@ -53,15 +52,10 @@ export default function Page() {
       <JsonLd data={pageGraph(page("/about"), [], "AboutPage")} />
       <h1 className="sr-only">About Moonstone</h1>
       <DesktopOnly>
-      {/* animated photo header */}
-      <LoopVideo
-        data-hero
-        name="about-header"
-        priority
-        className="absolute left-0 top-0 max-w-none object-cover"
-        style={{ width: u(1440), height: u(1024) }}
-      />
-      <AboutCaption />
+      {/* white header: the phrases and the lines that turn into the logo (the photo slideshow is no longer used); above the white fade below so it does not dim the lines */}
+      <div data-hero className="absolute left-0 top-0 z-[1]" style={{ width: u(1440), height: u(1024) }}>
+        <AboutHero />
+      </div>
 
       {/* white fade over the photo, then down through blue to near black; and back up through blue to white */}
       <div
