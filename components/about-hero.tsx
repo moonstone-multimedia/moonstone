@@ -9,19 +9,15 @@ import { u } from "@/lib/lenis";
 
 gsap.registerPlugin(MorphSVGPlugin);
 
-const COLS = 14;
-const ROWS = 11;
 // Figma group (design px): the text box at y 294, the lines' box 166 below it, the group is 412 tall
 const GROUP_H = 412;
 const LINES_TOP = 166;
 
 /**
  * Figma "About" header: a white screen with the phrases and three crimson lines. The lines start straight and, 0.8 s after it
- * appears, turn into the Moonstone logo line (0.3 s ease-out) and stay. A faint grid lights up under the mouse. Fills its parent; the white behind it comes from the page.
+ * appears, turn into the Moonstone logo line (0.3 s ease-out) and stay. Fills its parent; the white behind it comes from the page.
  */
 export function AboutHero() {
-  const grid = useRef<HTMLDivElement>(null);
-  const lit = useRef<Element | null>(null);
   const shift = useRef<SVGGElement>(null);
   const paths = useRef<SVGPathElement[]>([]);
 
@@ -35,6 +31,11 @@ export function AboutHero() {
     tl.to(shift.current, { y: -LOGO_SHIFT }, 0);
     paths.current.forEach((p, i) => tl.to(p, { morphSVG: { shape: LOGO[i], shapeIndex: 0 } }, 0));
     return () => {
+      tl.kill();
+    };
+  }, []);
+
+  return () => {
       tl.kill();
     };
   }, []);
@@ -57,18 +58,7 @@ export function AboutHero() {
   };
 
   return (
-    <div className="absolute inset-0 overflow-hidden" onPointerMove={light} onPointerLeave={unlight}>
-      <div
-        ref={grid}
-        aria-hidden
-        className="absolute inset-0 grid pointer-coarse:hidden"
-        style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)`, gridTemplateRows: `repeat(${ROWS}, 1fr)` }}
-      >
-        {Array.from({ length: COLS * ROWS }, (_, i) => (
-          <div key={i} className="transition-colors duration-[1200ms] data-[lit]:bg-crimson/12 data-[lit]:duration-100" />
-        ))}
-      </div>
-
+    <div className="absolute inset-0 overflow-hidden">
       {/* the phrases above the lines, as one group centred on the screen */}
       <div className="pointer-events-none absolute inset-x-0 top-[50svh] -translate-y-1/2" style={{ height: u(GROUP_H) }}>
         <AboutCaption />
