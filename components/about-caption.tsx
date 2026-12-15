@@ -8,13 +8,13 @@ import { u, unitAt } from "@/lib/lenis";
 const PHRASES: [string, string?][] = [
   ["Built on music."],
   ["Driven by culture."],
-  ["Open to ", "possibility."], // the last word is italic crimson
+  ["Open to ", "possibility"], // the last word is italic white on the crimson box
 ];
 
 const Phrase = ({ p }: { p: [string, string?] }) => (
   <>
     {p[0]}
-    {p[1] && <em className="font-medium text-crimson">{p[1]}</em>}
+    {p[1] && <em className="text-white">{p[1]}</em>}
   </>
 );
 
@@ -45,8 +45,8 @@ export function AboutCaption() {
   }, []);
 
   return (
-    // centred on the first screen, each phrase box centred on its own width
-    <div ref={root} className="absolute inset-x-0 -translate-y-1/2" style={{ top: "50svh", height: u(80) }}>
+    // the top of the hero's text-and-lines group, each phrase box centred on its own width
+    <div ref={root} className="absolute inset-x-0 top-0" style={{ height: u(80) }}>
       {PHRASES.map((text, i) => (
         <div key={text[0]} className="absolute left-1/2 top-0 inline-block -translate-x-1/2" style={{ height: u(79.5) }}>
           <span className="invisible block whitespace-nowrap" style={{ padding: `0 ${u(13.5)}`, fontSize: u(60) }}>
@@ -56,7 +56,7 @@ export function AboutCaption() {
             ref={(el) => {
               if (el) boxes.current[i] = el;
             }}
-            className="absolute left-0 top-0 flex h-full items-center overflow-hidden whitespace-nowrap bg-white text-black"
+            className="absolute left-0 top-0 flex h-full items-center overflow-hidden whitespace-nowrap bg-crimson text-black"
             style={{ width: 0, fontSize: u(60) }}
           >
             <span
