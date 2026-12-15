@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { AboutCta } from "@/components/about-cta";
-import { LoopVideo } from "@/components/loop-video";
-import { AboutCaption } from "@/components/about-caption";
+import { AboutHero } from "@/components/about-hero";
 import { TeamDeck } from "@/components/team-deck";
 import { ITEMS } from "@/lib/about-items";
 import { TEAM } from "@/lib/team";
@@ -10,9 +9,9 @@ import { TEAM } from "@/lib/team";
 export function AboutMobile({ copy }: { copy: React.ReactNode }) {
   return (
     <div className="lg:hidden">
-      <section data-hero className="relative h-svh overflow-hidden bg-ink" style={{ "--u": "calc((min(100vw, 640px) - 40px) / 680)" } as React.CSSProperties}>
-        <LoopVideo name="about-header" priority className="absolute inset-0 size-full object-cover" />
-        <AboutCaption />
+      {/* the second size keeps the phrases and the lines inside a short landscape screen */}
+      <section data-hero className="relative h-svh overflow-hidden bg-white" style={{ "--u": "min((min(100vw, 640px) - 40px) / 680, 100svh / 470)" } as React.CSSProperties}>
+        <AboutHero />
       </section>
 
       <section className="bg-white px-5 pb-16 pt-8 text-black md:px-10">
