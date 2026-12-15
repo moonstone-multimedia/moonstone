@@ -5,6 +5,9 @@ export const LINES_STROKE = 16;
 /** The logo variant is drawn 8 design px lower than the straight one in its own box; the box is shifted up by this much so the lines stay put. */
 export const LOGO_SHIFT = 8;
 
+/** Where the three straight lines run (design px in the svg box). */
+export const LINE_Y = [106, 171, 238.5];
+
 export const STRAIGHT = [
   "M1501.5 106.005H934.5C915.7 106.005 924 106.005 895.5 106.003C762.601 105.996 835 106.004 790 106.003C731.773 106.002 742.64 106.005 704.5 106.005C660 106.005 633.5 106.005 611 106.005C581.381 106.005 575 106.005 568 106.005L6.44738e-07 106.005",
   "M1501.5 171.13H934.5C915.7 171.13 910.848 171.129 890 171.129C858 171.129 821 171.131 792.5 171.13C737.259 171.127 744.14 171.131 706 171.13C663.5 171.129 635.5 171.13 610.5 171.13C580.881 171.13 575 171.13 568 171.13L6.44738e-07 171.13",
