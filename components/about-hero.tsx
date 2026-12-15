@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { AboutCaption } from "@/components/about-caption";
 import { LINES_H, LINES_STROKE, LINES_W, LOGO, LOGO_SHIFT, STRAIGHT } from "@/lib/about-lines";
-import { onReady, u } from "@/lib/lenis";
+import { u } from "@/lib/lenis";
 
 gsap.registerPlugin(MorphSVGPlugin);
 
@@ -16,8 +16,8 @@ const GROUP_H = 412;
 const LINES_TOP = 166;
 
 /**
- * Figma "About" header: a white screen with the phrases and three crimson lines. The lines start straight and, 0.8 s after the page
- * is ready, turn into the Moonstone logo line (0.3 s ease-out) and stay. A faint grid lights up under the mouse. Fills its parent.
+ * Figma "About" header: a white screen with the phrases and three crimson lines. The lines start straight and, 0.8 s after it
+ * appears, turn into the Moonstone logo line (0.3 s ease-out) and stay. A faint grid lights up under the mouse. Fills its parent; the white behind it comes from the page.
  */
 export function AboutHero() {
   const grid = useRef<HTMLDivElement>(null);
@@ -31,15 +31,11 @@ export function AboutHero() {
       paths.current.forEach((p, i) => p.setAttribute("d", LOGO[i]));
     };
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return to();
-    let tl: gsap.core.Timeline | undefined;
-    const off = onReady(() => {
-      tl = gsap.timeline({ delay: 0.8, defaults: { duration: 0.3, ease: "power2.out" } });
-      tl.to(shift.current, { y: -LOGO_SHIFT }, 0);
-      paths.current.forEach((p, i) => tl!.to(p, { morphSVG: { shape: LOGO[i], shapeIndex: 0 } }, 0));
-    });
+    const tl = gsap.timeline({ delay: 0.8, defaults: { duration: 0.3, ease: "power2.out" } });
+    tl.to(shift.current, { y: -LOGO_SHIFT }, 0);
+    paths.current.forEach((p, i) => tl.to(p, { morphSVG: { shape: LOGO[i], shapeIndex: 0 } }, 0));
     return () => {
-      off();
-      tl?.kill();
+      tl.kill();
     };
   }, []);
 
@@ -61,7 +57,7 @@ export function AboutHero() {
   };
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-white" onPointerMove={light} onPointerLeave={unlight}>
+    <div className="absolute inset-0 overflow-hidden" onPointerMove={light} onPointerLeave={unlight}>
       <div
         ref={grid}
         aria-hidden
