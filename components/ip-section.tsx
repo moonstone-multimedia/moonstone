@@ -52,7 +52,7 @@ export function IpSection({ ip }: { ip: Ip }) {
           borderRadius: "calc(50% * (1 - var(--p)))",
         }}
       >
-        <LoopVideo name="ip-photo" className="absolute inset-0 size-full max-w-none object-cover" />
+        <LoopVideo name={`ip-${ip.key}`} className="absolute inset-0 size-full max-w-none object-cover" />
       </div>
 
       {eta ? (

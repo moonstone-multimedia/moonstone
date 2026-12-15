@@ -38,7 +38,7 @@ export function IpBlock({ ip, i }: { ip: Ip; i: number }) {
     >
       <div className={`mx-auto flex max-w-[860px] flex-col items-center gap-6 text-center md:items-center md:gap-12 ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}>
         <div className="relative shrink-0 overflow-hidden" style={{ width: grow, height: grow, borderRadius: "calc(50% * (1 - var(--p)))" }}>
-          <LoopVideo name="ip-photo" className="absolute inset-0 size-full object-cover" />
+          <LoopVideo name={`ip-${ip.key}`} className="absolute inset-0 size-full object-cover" />
         </div>
         <div className="flex flex-col items-center">
           {eta ? (
